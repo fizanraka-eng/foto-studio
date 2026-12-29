@@ -194,8 +194,8 @@ class DatabaseSeeder extends Seeder
         $galleriesData = [
             [
                 'category' => 'prewedding',
-                'title' => 'Prewedding Minimalis Bingkai Galeri',
-                'caption' => 'Siluet hangat pasangan dalam cetak bingkai elegan di atas dinding taupe berpadu pampas kering.',
+                'title' => 'Prewedding Studio Nuansa Hangat',
+                'caption' => 'Ekspresi ceria dan intim pasangan dalam balutan busana krem di depan backdrop studio beige minimalis.',
                 'source_asset' => 'prewed-1.jpg',
                 'image_file' => 'galleries/galeri-prewed-1.jpg',
                 'palette' => [[48, 38, 32], [134, 102, 74], [224, 190, 134]],
@@ -226,16 +226,16 @@ class DatabaseSeeder extends Seeder
             ],
             [
                 'category' => 'keluarga',
-                'title' => 'Potret Keluarga Inti Bingkai Emas',
-                'caption' => 'Kehangatan keluarga muda dalam tata lampu studio klasik dan cetak bingkai emas mewah.',
+                'title' => 'Potret Keluarga Inti Kasual',
+                'caption' => 'Kehangatan dan tawa lepas keluarga lima anggota dalam palet busana netral putih dan krem di studio.',
                 'source_asset' => 'keluarga-1.jpg',
                 'image_file' => 'galleries/galeri-keluarga-1.jpg',
                 'palette' => [[64, 58, 48], [142, 128, 108], [222, 200, 158]],
             ],
             [
                 'category' => 'keluarga',
-                'title' => 'Potret Keluarga Senior Berkelas',
-                'caption' => 'Komposisi potret abadi berlatar panel kayu hangat yang menghadirkan kesan tenang dan berwibawa.',
+                'title' => 'Potret Keluarga Formal Klasik',
+                'caption' => 'Komposisi elegan keluarga dalam busana jas dan kebaya berlatar kanvas hijau sage klasik.',
                 'source_asset' => 'keluarga-2.jpg',
                 'image_file' => 'galleries/galeri-keluarga-2.jpg',
                 'palette' => [[82, 66, 54], [156, 132, 110], [230, 204, 160]],

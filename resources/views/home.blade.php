@@ -6,7 +6,7 @@
 @section('content')
     <!-- Hero Section -->
     <section class="hero-editorial">
-        <img src="{{ asset('images/hero-studio.jpg') }}" alt="Cetak bingkai foto prewedding Lumière Foto Studio dengan nuansa dinding hangat" class="hero-bg-image">
+        <img src="{{ asset('images/hero-studio.jpg') }}" alt="Potret prewedding studio bernuansa hangat Lumière Foto Studio" class="hero-bg-image">
         <div class="hero-scrim"></div>
         <div class="container">
             <div class="hero-content">
@@ -52,7 +52,7 @@
             <div class="row align-items-center g-5 mb-5 reveal-item">
                 <div class="col-lg-6">
                     <div class="about-photo-frame ratio ratio-4x3">
-                        <img src="{{ asset('images/about-studio.jpg') }}" alt="Potret keluarga inti berbingkai emas klasik karya Lumière Foto Studio">
+                        <img src="{{ asset('images/about-studio.jpg') }}" alt="Potret keluarga inti bernuansa putih dan krem karya Lumière Foto Studio">
                     </div>
                 </div>
                 <div class="col-lg-6">
