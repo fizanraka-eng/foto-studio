@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\CategoryController as AdminCategoryController;
 use App\Http\Controllers\Admin\GalleryController as AdminGalleryController;
 use App\Http\Controllers\Admin\PackageController as AdminPackageController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BookingController;
 use App\Http\Controllers\GalleryPublicController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PackageCatalogController;
@@ -26,10 +27,19 @@ Route::middleware('guest')->group(function (): void {
     Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
 });
 
-// Logout (Authenticated)
-Route::post('/logout', [AuthController::class, 'logout'])
-    ->middleware('auth')
-    ->name('logout');
+// Rute Terautentikasi
+Route::middleware('auth')->group(function (): void {
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+    // Sistem Booking / Reservasi & Riwayat Customer
+    Route::get('/booking/saya', [BookingController::class, 'index'])->name('bookings.index');
+    Route::get('/booking/buat', [BookingController::class, 'create'])->name('bookings.create');
+    Route::redirect('/booking/create', '/booking/buat');
+    Route::get('/booking/cek-slot', [BookingController::class, 'availableSlots'])->name('bookings.slots');
+    Route::post('/booking', [BookingController::class, 'store'])->name('bookings.store');
+    Route::get('/booking/{booking}', [BookingController::class, 'show'])->name('bookings.show');
+    Route::patch('/booking/{booking}/batal', [BookingController::class, 'cancel'])->name('bookings.cancel');
+});
 
 // Panel Admin (Khusus role:admin)
 Route::prefix('admin')
