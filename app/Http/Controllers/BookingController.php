@@ -64,6 +64,9 @@ class BookingController extends Controller
     {
         $validated = $request->validate([
             'date' => ['required', 'date_format:Y-m-d'],
+        ], [
+            'date.required' => 'Parameter tanggal wajib diisi.',
+            'date.date_format' => 'Format tanggal harus YYYY-MM-DD.',
         ]);
 
         return response()->json([

@@ -30,8 +30,9 @@ class HomeController extends Controller
             ->take(3)
             ->get();
 
-        $reviewCount = Review::count();
-        $averageRating = $reviewCount > 0 ? round((float) Review::avg('rating'), 1) : null;
+        $reviewStats = Review::selectRaw('COUNT(*) as total, AVG(rating) as avg_rating')->first();
+        $reviewCount = (int) ($reviewStats->total ?? 0);
+        $averageRating = $reviewCount > 0 ? round((float) $reviewStats->avg_rating, 1) : null;
 
         return view('home', compact(
             'popularPackages',

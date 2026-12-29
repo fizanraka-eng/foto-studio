@@ -20,7 +20,10 @@ class DashboardController extends Controller
         $pendingBookings = Booking::where('status', 'pending')->count();
         $totalRevenue = (int) Booking::whereIn('status', ['confirmed', 'completed'])->sum('total_price');
         $activePackages = Package::where('is_active', true)->count();
-        $averageRating = Review::count() > 0 ? round((float) Review::avg('rating'), 1) : 0.0;
+        $reviewStats = Review::selectRaw('COUNT(*) as total, AVG(rating) as avg_rating')->first();
+        $averageRating = ($reviewStats && (int) $reviewStats->total > 0)
+            ? round((float) $reviewStats->avg_rating, 1)
+            : 0.0;
 
         // Bangun data grafik 6 bulan terakhir secara portabel (kompatibel MySQL & SQLite)
         $now = Carbon::now('Asia/Jakarta')->startOfMonth();

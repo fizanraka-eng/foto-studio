@@ -25,38 +25,35 @@ class DatabaseSeeder extends Seeder
         Storage::disk('public')->makeDirectory('galleries');
 
         // 1. Akun Demo (1 Admin + 2 Customer)
-        $admin = User::updateOrCreate(
-            ['email' => 'admin@fotostudio.test'],
-            [
-                'name' => 'Admin Lumière',
-                'phone' => '0812-2000-0001',
-                'password' => Hash::make('password'),
-                'role' => 'admin',
-                'email_verified_at' => now(),
-            ]
-        );
+        $admin = User::firstOrNew(['email' => 'admin@fotostudio.test']);
+        $admin->fill([
+            'name' => 'Admin Lumière',
+            'phone' => '0812-2000-0001',
+            'password' => Hash::make('password'),
+        ]);
+        $admin->role = 'admin';
+        $admin->email_verified_at = now();
+        $admin->save();
 
-        $customer1 = User::updateOrCreate(
-            ['email' => 'customer@fotostudio.test'],
-            [
-                'name' => 'Raka Pratama',
-                'phone' => '0812-3456-7890',
-                'password' => Hash::make('password'),
-                'role' => 'customer',
-                'email_verified_at' => now(),
-            ]
-        );
+        $customer1 = User::firstOrNew(['email' => 'customer@fotostudio.test']);
+        $customer1->fill([
+            'name' => 'Raka Pratama',
+            'phone' => '0812-3456-7890',
+            'password' => Hash::make('password'),
+        ]);
+        $customer1->role = 'customer';
+        $customer1->email_verified_at = now();
+        $customer1->save();
 
-        $customer2 = User::updateOrCreate(
-            ['email' => 'nadia@fotostudio.test'],
-            [
-                'name' => 'Nadia Larasati',
-                'phone' => '0813-9876-5432',
-                'password' => Hash::make('password'),
-                'role' => 'customer',
-                'email_verified_at' => now(),
-            ]
-        );
+        $customer2 = User::firstOrNew(['email' => 'nadia@fotostudio.test']);
+        $customer2->fill([
+            'name' => 'Nadia Larasati',
+            'phone' => '0813-9876-5432',
+            'password' => Hash::make('password'),
+        ]);
+        $customer2->role = 'customer';
+        $customer2->email_verified_at = now();
+        $customer2->save();
 
         // 2. 4 Kategori Layanan
         $categoriesData = [
@@ -274,7 +271,7 @@ class DatabaseSeeder extends Seeder
         $now = Carbon::now('Asia/Jakarta');
         $bookingsSeed = [
             [
-                'code' => 'FS-20260718-A101',
+                'suffix' => 'A101',
                 'user' => $customer1,
                 'package' => $packages['wisuda-personal-signature'],
                 'date' => $now->copy()->subMonths(5)->day(18)->toDateString(),
@@ -283,7 +280,7 @@ class DatabaseSeeder extends Seeder
                 'notes' => 'Menggunakan toga warna navy, request latar abu-abu muda.',
             ],
             [
-                'code' => 'FS-20260812-B202',
+                'suffix' => 'B202',
                 'user' => $customer2,
                 'package' => $packages['prewedding-classic-studio'],
                 'date' => $now->copy()->subMonths(4)->day(12)->toDateString(),
@@ -292,7 +289,7 @@ class DatabaseSeeder extends Seeder
                 'notes' => 'Dua pasang busana formal dan kasual linen.',
             ],
             [
-                'code' => 'FS-20260921-C303',
+                'suffix' => 'C303',
                 'user' => $customer1,
                 'package' => $packages['keluarga-hangat-intimate'],
                 'date' => $now->copy()->subMonths(3)->day(21)->toDateString(),
@@ -301,7 +298,7 @@ class DatabaseSeeder extends Seeder
                 'notes' => 'Total 6 orang termasuk kakek dan nenek.',
             ],
             [
-                'code' => 'FS-20261015-D404',
+                'suffix' => 'D404',
                 'user' => $customer2,
                 'package' => $packages['katalog-produk-brand-lookbook'],
                 'date' => $now->copy()->subMonths(2)->day(15)->toDateString(),
@@ -310,7 +307,7 @@ class DatabaseSeeder extends Seeder
                 'notes' => 'Membawa 12 SKU produk parfum & lilin aromaterapi.',
             ],
             [
-                'code' => 'FS-20261110-E505',
+                'suffix' => 'E505',
                 'user' => $customer2,
                 'package' => $packages['prewedding-royal-editorial'],
                 'date' => $now->copy()->subMonths(1)->day(10)->toDateString(),
@@ -319,7 +316,7 @@ class DatabaseSeeder extends Seeder
                 'notes' => 'Mohon siapkan properti kursi kayu dan bunga kering.',
             ],
             [
-                'code' => 'FS-20261124-F606',
+                'suffix' => 'F606',
                 'user' => $customer1,
                 'package' => $packages['wisuda-keluarga-sahabat'],
                 'date' => $now->copy()->subMonths(1)->day(24)->toDateString(),
@@ -328,7 +325,7 @@ class DatabaseSeeder extends Seeder
                 'notes' => 'Dibatalkan karena jadwal wisuda kampus diundur.',
             ],
             [
-                'code' => 'FS-20261206-G707',
+                'suffix' => 'G707',
                 'user' => $customer1,
                 'package' => $packages['keluarga-hangat-intimate'],
                 'date' => $now->copy()->startOfMonth()->addDays(5)->toDateString(),
@@ -337,7 +334,7 @@ class DatabaseSeeder extends Seeder
                 'notes' => 'Tema warna earth tone cokelat muda dan ivory.',
             ],
             [
-                'code' => 'FS-20261218-H808',
+                'suffix' => 'H808',
                 'user' => $customer2,
                 'package' => $packages['katalog-produk-brand-lookbook'],
                 'date' => $now->copy()->startOfMonth()->addDays(17)->toDateString(),
@@ -346,7 +343,7 @@ class DatabaseSeeder extends Seeder
                 'notes' => 'Foto katalog koleksi akhir tahun untuk media sosial.',
             ],
             [
-                'code' => 'FS-20270104-J909',
+                'suffix' => 'J909',
                 'user' => $customer1,
                 'package' => $packages['wisuda-personal-signature'],
                 'date' => $now->copy()->addDays(5)->toDateString(),
@@ -355,7 +352,7 @@ class DatabaseSeeder extends Seeder
                 'notes' => 'Sesi sore menjelang acara keluarga.',
             ],
             [
-                'code' => 'FS-20270109-K010',
+                'suffix' => 'K010',
                 'user' => $customer2,
                 'package' => $packages['prewedding-classic-studio'],
                 'date' => $now->copy()->addDays(8)->toDateString(),
@@ -367,9 +364,14 @@ class DatabaseSeeder extends Seeder
 
         $seededBookings = [];
         foreach ($bookingsSeed as $row) {
+            $bookingCode = 'FS-' . Carbon::parse($row['date'], 'Asia/Jakarta')->format('Ymd') . '-' . $row['suffix'];
             $createdAt = Carbon::parse($row['date'], 'Asia/Jakarta')->subDays(7);
-            $seededBookings[$row['code']] = Booking::updateOrCreate(
-                ['booking_code' => $row['code']],
+            if ($createdAt->greaterThan($now)) {
+                $createdAt = $now->copy()->subDays(1);
+            }
+
+            $booking = Booking::updateOrCreate(
+                ['booking_code' => $bookingCode],
                 [
                     'user_id' => $row['user']->id,
                     'package_id' => $row['package']->id,
@@ -378,38 +380,43 @@ class DatabaseSeeder extends Seeder
                     'notes' => $row['notes'],
                     'total_price' => $row['package']->price,
                     'status' => $row['status'],
-                    'created_at' => $createdAt,
-                    'updated_at' => $createdAt,
                 ]
             );
+            $booking->timestamps = false;
+            $booking->created_at = $createdAt;
+            $booking->updated_at = $createdAt;
+            $booking->save();
+            $booking->timestamps = true;
+
+            $seededBookings[$row['suffix']] = $booking;
         }
 
         // 6. 4 Data Ulasan untuk 4 booking berstatus completed
         $reviewsSeed = [
             [
-                'code' => 'FS-20260718-A101',
+                'suffix' => 'A101',
                 'rating' => 5,
                 'comment' => 'Hasil foto wisuda terlihat sangat elegan dan tidak kaku. Arahan pose fotografer membuat saya jauh lebih percaya diri di depan kamera.',
             ],
             [
-                'code' => 'FS-20260812-B202',
+                'suffix' => 'B202',
                 'rating' => 5,
                 'comment' => 'Pencahayaan alami di balik tirai linennya benar-benar magis! Warna foto hangat, natural, dan album cetaknya terasa sangat eksklusif.',
             ],
             [
-                'code' => 'FS-20260921-C303',
+                'suffix' => 'C303',
                 'rating' => 4,
                 'comment' => 'Ruang studionya luas dan nyaman sekali untuk orang tua kami. Proses booking online rapi dan jadwal tepat waktu tanpa menunggu lama.',
             ],
             [
-                'code' => 'FS-20261015-D404',
+                'suffix' => 'D404',
                 'rating' => 5,
                 'comment' => 'Sangat puas dengan hasil katalog produk kami. Properti travertine dan tata bayangan membuat brand terlihat lebih premium.',
             ],
         ];
 
         foreach ($reviewsSeed as $rev) {
-            $booking = $seededBookings[$rev['code']] ?? null;
+            $booking = $seededBookings[$rev['suffix']] ?? null;
             if (! $booking) {
                 continue;
             }
@@ -443,7 +450,9 @@ class DatabaseSeeder extends Seeder
         }
 
         $img = imagecreatetruecolor($width, $height);
-        imageantialias($img, true);
+        if (function_exists('imageantialias')) {
+            imageantialias($img, true);
+        }
 
         [$r1, $g1, $b1] = $palette[0];
         [$r2, $g2, $b2] = $palette[1];
@@ -538,9 +547,12 @@ class DatabaseSeeder extends Seeder
             // Subtitle bawah
             $this->drawCenteredTtf($img, 13, $sansFont, $subtitle, (int) ($height * 0.72), $mutedIvory);
         } else {
+            $asciiBrand = 'LUMIERE FOTO STUDIO';
+            $asciiSubtitle = str_replace(['È', '•'], ['E', '|'], $subtitle);
+            imagestring($img, 2, (int) ($width / 2 - strlen($asciiBrand) * 3), (int) ($height * 0.24), $asciiBrand, $mutedIvory);
             imagestring($img, 3, (int) ($width / 2 - strlen($eyebrow) * 3.5), (int) ($height * 0.38), $eyebrow, $goldText);
             imagestring($img, 5, (int) ($width / 2 - strlen($title) * 4.5), (int) ($height * 0.48), $title, $ivory);
-            imagestring($img, 3, (int) ($width / 2 - strlen($subtitle) * 3.5), (int) ($height * 0.60), $subtitle, $mutedIvory);
+            imagestring($img, 3, (int) ($width / 2 - strlen($asciiSubtitle) * 3.5), (int) ($height * 0.60), $asciiSubtitle, $mutedIvory);
         }
 
         // Pastikan folder tujuan ada dan simpan sebagai JPEG berkualitas baik

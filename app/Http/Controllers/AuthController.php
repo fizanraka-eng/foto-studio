@@ -43,14 +43,15 @@ class AuthController extends Controller
             'password.confirmed' => 'Konfirmasi kata sandi tidak cocok.',
         ]);
 
-        // Role selalu ditetapkan sebagai customer agar tidak bisa dimanipulasi dari form
-        $user = User::create([
+        // Role ditetapkan eksplisit di luar mass-assignment agar tidak dapat dimanipulasi dari form
+        $user = new User([
             'name' => $validated['name'],
             'email' => strtolower(trim($validated['email'])),
             'phone' => $validated['phone'] ?? null,
             'password' => Hash::make($validated['password']),
-            'role' => 'customer',
         ]);
+        $user->role = 'customer';
+        $user->save();
 
         Auth::login($user);
         $request->session()->regenerate();

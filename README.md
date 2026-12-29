@@ -149,14 +149,22 @@ Seluruh akun demo di bawah dibuat otomatis melalui `php artisan migrate:fresh --
    CREATE DATABASE foto_studio CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
    ```
 
-5. **Buat symlink storage & jalankan migrasi + seeder**
+5. **Aktifkan ekstensi PHP `gd` & pastikan izin tulis folder**
+   - Di Laragon, klik **Menu → PHP → Extensions → `gd`** (atau buka `php.ini`, hilangkan tanda `;` pada `;extension=gd`, lalu restart Apache). Ekstensi `gd` diperlukan agar seeder dapat membuat gambar sampel secara otomatis dan validasi gambar bekerja.
+   - Pastikan folder `storage\` (beserta seluruh subfoldernya) dan `bootstrap\cache\` memiliki izin tulis penuh (writable). Jika proyek baru di-clone di Windows dan muncul error permission, pastikan tidak berstatus *Read-only* pada Properties folder atau jalankan melalui Command Prompt:
+     ```bat
+     icacls storage /grant Users:(OI)(CI)M /T
+     icacls bootstrap\cache /grant Users:(OI)(CI)M /T
+     ```
+
+6. **Buat symlink storage & jalankan migrasi + seeder**
    ```bash
    php artisan storage:link
    php artisan migrate:fresh --seed
    ```
    > Seeder akan membuat gambar sampel JPEG valid secara otomatis ke `storage/app/public/packages/` dan `storage/app/public/galleries/` menggunakan ekstensi PHP GD sehingga seluruh gambar langsung tampil tanpa internet.
 
-6. **Akses aplikasi di browser**
+7. **Akses aplikasi di browser**
    - Via Virtual Host Laragon: `http://foto-studio.test`
    - Via subfolder Apache: `http://localhost/foto-studio/public`
    - Via Artisan Server: `php artisan serve` lalu buka `http://127.0.0.1:8000`
@@ -165,12 +173,12 @@ Seluruh akun demo di bawah dibuat otomatis melalui `php artisan migrate:fresh --
 
 ## Pembagian Kontribusi Tim
 
-| Tahap | Anggota | Identitas Git (`user.name`) | Email | Branch | Fokus Modul |
+| Tahap | Anggota | Identitas / Username GitHub | Email | Branch | Fokus Modul |
 | :---: | :--- | :--- | :--- | :--- | :--- |
 | **1** | **Utama / Maintainer** | `fizanraka-eng` | `fizan.raka@mhs.itenas.ac.id` | `main` | Setup Laravel, konfigurasi `.env`/`.gitignore`, Role Auth, Middleware, Blade Layouts, CSS/JS Editorial, Landing Page, serta merge PR/branch |
 | **2** | **Rapi** | `rafiseptiansyah` | `rafi.septiansyah@mhs.itenas.ac.id` | `feat/katalog-galeri` | Migrasi & Model `categories`, `packages`, `galleries`, Admin CRUD + upload gambar, katalog publik, filter real-time & Lightbox galeri |
-| **3** | **Idham** | `dum issance` | `idham.putra@mhs.itenas.ac.id` | `feat/booking-reservasi` | Migrasi & Model `bookings`, validasi anti-bentrok jadwal, generator kode `FS-YYYYMMDD-XXXX`, kalkulasi harga server, riwayat customer & cetak struk |
-| **4** | **Ilham** | `[masihtidakdiketahui]` | `ilham.bambang@mhs.itenas.ac.id` | `feat/admin-dashboard-review` | Migrasi & Model `reviews`, ulasan bintang customer, Dashboard KPI & Chart.js, moderasi booking & ulasan admin, `DatabaseSeeder` (GD offline), dan `README.md` |
+| **3** | **Idham** | `idhamputra` | `idhamputraaa@gmail.com` | `feat/booking-reservasi` | Migrasi & Model `bookings`, validasi anti-bentrok jadwal, generator kode `FS-YYYYMMDD-XXXX`, kalkulasi harga server, riwayat customer & cetak struk |
+| **4** | **Ilham** | `Ilham Bambang` | `ilham.bambang@mhs.itenas.ac.id` | `feat/admin-dashboard-review` | Migrasi & Model `reviews`, ulasan bintang customer, Dashboard KPI & Chart.js, moderasi booking & ulasan admin, `DatabaseSeeder` (GD offline), dan `README.md` |
 
 ---
 

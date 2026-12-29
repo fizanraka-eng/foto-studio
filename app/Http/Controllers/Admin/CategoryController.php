@@ -20,8 +20,10 @@ class CategoryController extends Controller
 
         $categories = Category::withCount(['packages', 'galleries'])
             ->when($search !== '', function ($query) use ($search) {
-                $query->where('name', 'like', '%' . $search . '%')
-                    ->orWhere('description', 'like', '%' . $search . '%');
+                $query->where(function ($sub) use ($search) {
+                    $sub->where('name', 'like', '%' . $search . '%')
+                        ->orWhere('description', 'like', '%' . $search . '%');
+                });
             })
             ->latest()
             ->paginate(10)

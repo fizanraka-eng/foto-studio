@@ -8,7 +8,11 @@
         <div>
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb small mb-1">
-                    <li class="breadcrumb-item"><a href="{{ route('bookings.index') }}" class="text-decoration-none text-muted-warm">Booking Saya</a></li>
+                    @if (auth()->user()?->isAdmin())
+                        <li class="breadcrumb-item"><a href="{{ route('admin.bookings.index') }}" class="text-decoration-none text-muted-warm">Manajemen Booking</a></li>
+                    @else
+                        <li class="breadcrumb-item"><a href="{{ route('bookings.index') }}" class="text-decoration-none text-muted-warm">Booking Saya</a></li>
+                    @endif
                     <li class="breadcrumb-item active text-dark" aria-current="page">{{ $booking->booking_code }}</li>
                 </ol>
             </nav>

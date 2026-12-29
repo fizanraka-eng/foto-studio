@@ -18,8 +18,9 @@ class ReviewController extends Controller
             ->latest()
             ->paginate(10);
 
-        $totalReviews = Review::count();
-        $averageRating = $totalReviews > 0 ? round((float) Review::avg('rating'), 1) : 0.0;
+        $reviewStats = Review::selectRaw('COUNT(*) as total, AVG(rating) as avg_rating')->first();
+        $totalReviews = (int) ($reviewStats->total ?? 0);
+        $averageRating = $totalReviews > 0 ? round((float) $reviewStats->avg_rating, 1) : 0.0;
 
         return view('admin.reviews.index', compact('reviews', 'totalReviews', 'averageRating'));
     }

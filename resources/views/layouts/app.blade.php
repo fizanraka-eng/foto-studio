@@ -137,9 +137,9 @@
                         Menangkap cahaya alami, kehangatan emosi, dan detail terbaik dalam setiap bingkai. Studio fotografi editorial berlokasi di Bandung.
                     </p>
                     <div class="d-flex gap-3">
-                        <a href="#" aria-label="Instagram"><i class="bi bi-instagram fs-5"></i></a>
-                        <a href="#" aria-label="WhatsApp"><i class="bi bi-whatsapp fs-5"></i></a>
-                        <a href="#" aria-label="Email"><i class="bi bi-envelope fs-5"></i></a>
+                        <a href="https://instagram.com/lumierefotostudio.id" target="_blank" rel="noopener noreferrer" aria-label="Instagram Lumière Foto Studio"><i class="bi bi-instagram fs-5"></i></a>
+                        <a href="https://wa.me/6281223456789" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Lumière Foto Studio"><i class="bi bi-whatsapp fs-5"></i></a>
+                        <a href="mailto:halo@lumierefotostudio.id" aria-label="Email Lumière Foto Studio"><i class="bi bi-envelope fs-5"></i></a>
                     </div>
                 </div>
 

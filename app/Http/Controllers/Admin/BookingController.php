@@ -34,12 +34,16 @@ class BookingController extends Controller
             ->paginate(10)
             ->withQueryString();
 
+        $groupedCounts = Booking::selectRaw('status, COUNT(*) as total')
+            ->groupBy('status')
+            ->pluck('total', 'status');
+
         $statusCounts = [
-            'semua' => Booking::count(),
-            'pending' => Booking::where('status', 'pending')->count(),
-            'confirmed' => Booking::where('status', 'confirmed')->count(),
-            'completed' => Booking::where('status', 'completed')->count(),
-            'cancelled' => Booking::where('status', 'cancelled')->count(),
+            'semua' => (int) $groupedCounts->sum(),
+            'pending' => (int) ($groupedCounts['pending'] ?? 0),
+            'confirmed' => (int) ($groupedCounts['confirmed'] ?? 0),
+            'completed' => (int) ($groupedCounts['completed'] ?? 0),
+            'cancelled' => (int) ($groupedCounts['cancelled'] ?? 0),
         ];
 
         return view('admin.bookings.index', compact('bookings', 'status', 'search', 'statusCounts'));

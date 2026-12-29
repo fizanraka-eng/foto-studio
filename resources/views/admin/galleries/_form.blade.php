@@ -48,7 +48,12 @@
 
     <div class="col-lg-5">
         <label for="image" class="form-label">
-            File Foto {!! isset($gallery) ? '<span class="text-muted-warm fw-normal">(biarkan kosong jika tidak diubah)</span>' : '<span class="text-danger">*</span>' !!}
+            File Foto
+            @if (isset($gallery))
+                <span class="text-muted-warm fw-normal">(biarkan kosong jika tidak diubah)</span>
+            @else
+                <span class="text-danger">*</span>
+            @endif
         </label>
         <div class="border rounded bg-linen overflow-hidden ratio ratio-4x3 mb-2 d-flex align-items-center justify-content-center">
             @php
