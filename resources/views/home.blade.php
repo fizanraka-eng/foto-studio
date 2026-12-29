@@ -137,7 +137,7 @@
                     <div class="col-md-6 col-lg-4">
                         <article class="studio-card">
                             <div class="package-thumb-wrap">
-                                <img src="{{ $package->image_url }}" alt="{{ $package->name }}" class="package-thumb">
+                                <img src="{{ $package->image_url }}" alt="{{ $package->name }}" class="package-thumb" style="object-position: {{ $package->focal_position }};">
                                 @if ($package->category)
                                     <span class="package-cat-tag">{{ $package->category->name }}</span>
                                 @endif
@@ -194,13 +194,19 @@
             <div class="row g-3 g-md-4 reveal-item">
                 @forelse ($galleries as $item)
                     <div class="col-sm-6 col-lg-4">
-                        <a href="{{ Route::has('galleries.index') ? route('galleries.index') : '#galeri' }}" class="gallery-tile text-decoration-none">
-                            <img src="{{ $item->image_url }}" alt="{{ $item->title }}">
-                            <div class="gallery-overlay">
+                        <a href="{{ Route::has('galleries.index') ? route('galleries.index') : '#galeri' }}" class="gallery-card">
+                            <div class="gallery-card-media">
+                                <img src="{{ $item->image_url }}" alt="{{ $item->title }}" style="object-position: {{ $item->focal_position }};">
+                                <span class="gallery-zoom-badge" aria-hidden="true"><i class="bi bi-arrow-up-right"></i></span>
+                            </div>
+                            <div class="gallery-card-body">
                                 @if ($item->category)
-                                    <span class="small text-uppercase" style="letter-spacing: 0.12em; color: #e6cfa4;">{{ $item->category->name }}</span>
+                                    <div class="gallery-card-category">{{ $item->category->name }}</div>
                                 @endif
-                                <div class="font-serif fs-5 mt-1">{{ $item->title }}</div>
+                                <div class="gallery-card-title">{{ $item->title }}</div>
+                                @if ($item->caption)
+                                    <p class="gallery-card-caption">{{ \Illuminate\Support\Str::limit($item->caption, 85) }}</p>
+                                @endif
                             </div>
                         </a>
                     </div>

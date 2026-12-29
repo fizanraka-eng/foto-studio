@@ -51,7 +51,7 @@
                 <div class="col-md-6 col-lg-4">
                     <article class="studio-card">
                         <a href="{{ route('packages.show', $package->slug) }}" class="package-thumb-wrap d-block">
-                            <img src="{{ $package->image_url }}" alt="{{ $package->name }}" class="package-thumb">
+                            <img src="{{ $package->image_url }}" alt="{{ $package->name }}" class="package-thumb" style="object-position: {{ $package->focal_position }};">
                             @if ($package->category)
                                 <span class="package-cat-tag">{{ $package->category->name }}</span>
                             @endif

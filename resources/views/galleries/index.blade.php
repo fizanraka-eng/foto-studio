@@ -34,7 +34,7 @@
                 <div class="col-sm-6 col-lg-4 gallery-grid-item" data-category="{{ $catSlug }}">
                     <button
                         type="button"
-                        class="gallery-tile"
+                        class="gallery-card"
                         data-lightbox-trigger
                         data-src="{{ $item->image_url }}"
                         data-title="{{ $item->title }}"
@@ -42,12 +42,15 @@
                         data-caption="{{ $item->caption ?? '' }}"
                         aria-label="Perbesar foto {{ $item->title }}"
                     >
-                        <img src="{{ $item->image_url }}" alt="{{ $item->title }}" loading="lazy">
-                        <div class="gallery-overlay">
-                            <span class="small text-uppercase" style="letter-spacing: 0.12em; color: #e6cfa4;">{{ $catName }}</span>
-                            <div class="font-serif fs-5 mt-1">{{ $item->title }}</div>
+                        <div class="gallery-card-media">
+                            <img src="{{ $item->image_url }}" alt="{{ $item->title }}" style="object-position: {{ $item->focal_position }};" loading="lazy">
+                            <span class="gallery-zoom-badge" aria-hidden="true"><i class="bi bi-arrows-fullscreen"></i></span>
+                        </div>
+                        <div class="gallery-card-body">
+                            <div class="gallery-card-category">{{ $catName }}</div>
+                            <div class="gallery-card-title">{{ $item->title }}</div>
                             @if ($item->caption)
-                                <div class="small opacity-75 mt-1">{{ \Illuminate\Support\Str::limit($item->caption, 65) }}</div>
+                                <p class="gallery-card-caption">{{ $item->caption }}</p>
                             @endif
                         </div>
                     </button>

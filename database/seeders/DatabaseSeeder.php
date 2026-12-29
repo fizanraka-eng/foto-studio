@@ -227,7 +227,7 @@ class DatabaseSeeder extends Seeder
             [
                 'category' => 'keluarga',
                 'title' => 'Potret Keluarga Inti Kasual',
-                'caption' => 'Kehangatan dan tawa lepas keluarga lima anggota dalam palet busana netral putih dan krem di studio.',
+                'caption' => 'Kehangatan dan tawa lepas keluarga enam anggota dalam palet busana netral putih dan krem di studio.',
                 'source_asset' => 'keluarga-1.jpg',
                 'image_file' => 'galleries/galeri-keluarga-1.jpg',
                 'palette' => [[64, 58, 48], [142, 128, 108], [222, 200, 158]],

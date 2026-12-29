@@ -21,7 +21,7 @@
         <div class="row g-5 align-items-start">
             <div class="col-lg-7">
                 <div class="about-photo-frame ratio ratio-4x3 mb-4">
-                    <img src="{{ $package->image_url }}" alt="{{ $package->name }}">
+                    <img src="{{ $package->image_url }}" alt="{{ $package->name }}" style="object-position: {{ $package->focal_position }};">
                 </div>
                 <span class="eyebrow">{{ $package->category->name ?? 'Paket Studio' }}</span>
                 <h1 class="display-6 mb-3">{{ $package->name }}</h1>
@@ -83,7 +83,7 @@
                         <div class="col-md-4">
                             <article class="studio-card">
                                 <div class="package-thumb-wrap">
-                                    <img src="{{ $related->image_url }}" alt="{{ $related->name }}" class="package-thumb">
+                                    <img src="{{ $related->image_url }}" alt="{{ $related->name }}" class="package-thumb" style="object-position: {{ $related->focal_position }};">
                                 </div>
                                 <div class="p-3 d-flex flex-column flex-grow-1">
                                     <h3 class="h5 mb-1">{{ $related->name }}</h3>

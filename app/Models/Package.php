@@ -69,4 +69,22 @@ class Package extends Model
 
         return asset('images/about-studio.jpg');
     }
+
+    /**
+     * Posisi fokus vertikal gambar agar wajah/produk utama tidak terpotong pada kartu 4:3.
+     */
+    public function getFocalPositionAttribute(): string
+    {
+        $filename = basename((string) $this->image);
+
+        return match ($filename) {
+            'prewedding-classic.jpg' => 'center 35%',
+            'prewedding-royal.jpg' => 'center 52%',
+            'wisuda-personal.jpg' => 'center 78%',
+            'wisuda-keluarga.jpg' => 'center 35%',
+            'keluarga-intimate.jpg' => 'center 28%',
+            'produk-lookbook.jpg' => 'center 55%',
+            default => 'center 25%',
+        };
+    }
 }

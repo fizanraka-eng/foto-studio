@@ -37,4 +37,24 @@ class Gallery extends Model
 
         return asset('images/hero-studio.jpg');
     }
+
+    /**
+     * Posisi fokus vertikal gambar agar wajah/produk utama tidak terpotong pada kartu 4:3.
+     */
+    public function getFocalPositionAttribute(): string
+    {
+        $filename = basename((string) $this->image);
+
+        return match ($filename) {
+            'galeri-prewed-1.jpg' => 'center 35%',
+            'galeri-prewed-2.jpg' => 'center 52%',
+            'galeri-wisuda-1.jpg' => 'center 78%',
+            'galeri-wisuda-2.jpg' => 'center 35%',
+            'galeri-keluarga-1.jpg' => 'center 28%',
+            'galeri-keluarga-2.jpg' => 'center 32%',
+            'galeri-produk-1.jpg' => 'center 55%',
+            'galeri-produk-2.jpg' => 'center 70%',
+            default => 'center 25%',
+        };
+    }
 }

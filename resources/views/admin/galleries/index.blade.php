@@ -31,7 +31,7 @@
         <div class="col-sm-6 col-lg-4 col-xl-3">
             <div class="studio-card">
                 <div class="package-thumb-wrap">
-                    <img src="{{ $item->image_url }}" alt="{{ $item->title }}" class="package-thumb">
+                    <img src="{{ $item->image_url }}" alt="{{ $item->title }}" class="package-thumb" style="object-position: {{ $item->focal_position }};">
                     @if ($item->category)
                         <span class="package-cat-tag">{{ $item->category->name }}</span>
                     @endif
