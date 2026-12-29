@@ -1,58 +1,181 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Lumière Foto Studio
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi web **booking dan manajemen studio fotografi** berbasis **Laravel + MySQL + Blade + Bootstrap 5 (CDN)** yang siap dijalankan secara langsung di lingkungan **Laragon (Windows)** tanpa ketergantungan build frontend (`npm run dev` / Vite).
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Deskripsi Aplikasi
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+**Lumière Foto Studio** dirancang untuk memudahkan pelanggan memilih paket pemotretan, menjelajahi portofolio galeri, memeriksa ketersediaan slot jam studio secara real-time, memesan jadwal tanpa bentrok, mencetak bukti reservasi, hingga memberikan ulasan setelah sesi selesai. Di sisi pengelola, tersedia Panel Admin lengkap dengan analitik Chart.js 6 bulan terakhir, moderasi booking, serta CRUD katalog paket dan galeri berfitur unggah gambar.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## Fitur Utama
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### Publik & Customer
+- **Landing Page Editorial:** Hero section, filosofi & keunggulan studio, preview paket populer, galeri portofolio terbaru, testimoni terverifikasi beserta rata-rata rating, dan ajakan reservasi.
+- **Katalog Paket Foto (`/paket`):** Filter kategori, pencarian nama/deskripsi paket, pagination Bootstrap 5, serta halaman detail (`/paket/{slug}`) dengan tombol pesan langsung.
+- **Galeri Portofolio (`/galeri`):** Grid foto responsif dengan filter kategori real-time via JavaScript dan **Lightbox Modal JavaScript murni** (dukungan tombol `Esc`).
+- **Autentikasi Manual (`/login`, `/register`):** Registrasi otomatis ber-role `customer`, hashing `Hash::make()`, regenerasi sesi, proteksi CSRF & XSS, dan pesan validasi Bahasa Indonesia.
+- **Sistem Reservasi Anti-Bentrok (`/booking/buat`):** Ringkasan harga/durasi/foto real-time via JavaScript, pengecekan slot jam terisi via JSON (`/booking/cek-slot`), validasi anti-bentrok jadwal di backend dalam transaksi database, kode unik `FS-YYYYMMDD-XXXX`, serta kalkulasi harga murni di server.
+- **Riwayat Booking & Struk Cetak (`/booking/saya`):** Daftar reservasi pribadi dengan proteksi anti-IDOR, badge status berwarna, bukti reservasi siap cetak (`window.print()`), pembatalan mandiri untuk status `pending`, dan ulasan bintang 1–5 interaktif untuk sesi `completed`.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Panel Admin (`/admin/dashboard`)
+- **Dashboard Analitik:** 4 kartu KPI (Total Booking, Menunggu Konfirmasi, Total Pendapatan Terkonfirmasi/Selesai, Paket Aktif), **Grafik Dual-Axis Chart.js** 6 bulan terakhir (jumlah booking & pendapatan), dan daftar 5 booking terbaru.
+- **CRUD Kategori (`/admin/categories`):** Auto-slug unik, pencarian, pagination, dan jumlah relasi paket/galeri.
+- **CRUD Paket Foto (`/admin/packages`):** Upload gambar (`jpg,jpeg,png,webp` maks. 2 MB), preview gambar sebelum upload via JavaScript, penghapusan file gambar lama saat update/delete, dan proteksi hapus jika sudah terikat booking.
+- **CRUD Galeri Portofolio (`/admin/galleries`):** Upload gambar, pengelompokan kategori, filter admin, dan pembersihan file otomatis saat dihapus.
+- **Manajemen Booking (`/admin/bookings`):** Filter tab status, pencarian kode/customer/paket, tombol aksi cepat (`Konfirmasi`, `Selesaikan`, `Batalkan`), dan hapus permanen dengan konfirmasi.
+- **Moderasi Ulasan (`/admin/reviews`):** Daftar testimoni masuk, rata-rata rating, dan opsi hapus ulasan.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+---
 
-## Agentic Development
+## Struktur Database & ERD Ringkas
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Aplikasi menggunakan **6 tabel utama MySQL** (zona waktu `Asia/Jakarta`, mata uang Rupiah):
 
-```bash
-composer require laravel/boost --dev
+```mermaid
+erDiagram
+    users ||--o{ bookings : "membuat"
+    users ||--o{ reviews : "menulis"
+    categories ||--o{ packages : "mengelompokkan"
+    categories ||--o{ galleries : "mengkategorikan"
+    packages ||--o{ bookings : "dipesan pada"
+    bookings ||--o| reviews : "memiliki maksimal 1"
 
-php artisan boost:install
+    users {
+        bigint id PK
+        string name
+        string email UK
+        string password
+        enum role "admin | customer"
+        string phone nullable
+    }
+    categories {
+        bigint id PK
+        string name
+        string slug UK
+        text description nullable
+    }
+    packages {
+        bigint id PK
+        bigint category_id FK
+        string name
+        string slug UK
+        text description
+        bigint price
+        int duration_minutes
+        int included_photos
+        string image nullable
+        boolean is_active
+    }
+    galleries {
+        bigint id PK
+        bigint category_id FK nullable
+        string title
+        string image
+        string caption nullable
+    }
+    bookings {
+        bigint id PK
+        string booking_code UK "FS-YYYYMMDD-XXXX"
+        bigint user_id FK
+        bigint package_id FK
+        date booking_date
+        time booking_time
+        text notes nullable
+        bigint total_price
+        enum status "pending | confirmed | completed | cancelled"
+    }
+    reviews {
+        bigint id PK
+        bigint booking_id FK UK
+        bigint user_id FK
+        tinyint rating "1-5"
+        text comment
+    }
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+---
 
-## Contributing
+## Daftar Akun Demo
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Seluruh akun demo di bawah dibuat otomatis melalui `php artisan migrate:fresh --seed`:
 
-## Code of Conduct
+| Peran | Email | Password |
+| :--- | :--- | :--- |
+| **Admin** | `admin@fotostudio.test` | `password` |
+| **Customer 1** | `customer@fotostudio.test` | `password` |
+| **Customer 2** | `nadia@fotostudio.test` | `password` |
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+---
 
-## Security Vulnerabilities
+## Panduan Instalasi di Laragon (Windows)
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+1. **Siapkan folder proyek**
+   Pastikan proyek berada di `C:\laragon\www\foto-studio` (atau clone dari GitHub):
+   ```bash
+   git clone https://github.com/fizanraka-eng/foto-studio.git C:\laragon\www\foto-studio
+   cd C:\laragon\www\foto-studio
+   ```
 
-## License
+2. **Install dependensi PHP**
+   ```bash
+   composer install
+   ```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+3. **Salin dan sesuaikan file environment**
+   ```bash
+   copy .env.example .env
+   php artisan key:generate
+   ```
+   Pastikan konfigurasi database di `.env` sesuai dengan MySQL Laragon:
+   ```env
+   APP_NAME="Lumière Foto Studio"
+   APP_TIMEZONE=Asia/Jakarta
+   APP_LOCALE=id
+
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=foto_studio
+   DB_USERNAME=root
+   DB_PASSWORD=
+   ```
+
+4. **Jalankan Apache & MySQL di Laragon, lalu buat database**
+   Buka HeidiSQL / phpMyAdmin dan buat database baru bernama:
+   ```sql
+   CREATE DATABASE foto_studio CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+   ```
+
+5. **Buat symlink storage & jalankan migrasi + seeder**
+   ```bash
+   php artisan storage:link
+   php artisan migrate:fresh --seed
+   ```
+   > Seeder akan membuat gambar sampel JPEG valid secara otomatis ke `storage/app/public/packages/` dan `storage/app/public/galleries/` menggunakan ekstensi PHP GD sehingga seluruh gambar langsung tampil tanpa internet.
+
+6. **Akses aplikasi di browser**
+   - Via Virtual Host Laragon: `http://foto-studio.test`
+   - Via subfolder Apache: `http://localhost/foto-studio/public`
+   - Via Artisan Server: `php artisan serve` lalu buka `http://127.0.0.1:8000`
+
+---
+
+## Pembagian Kontribusi Tim
+
+| Tahap | Anggota | Identitas Git (`user.name`) | Email | Branch | Fokus Modul |
+| :---: | :--- | :--- | :--- | :--- | :--- |
+| **1** | **Utama / Maintainer** | `fizanraka-eng` | `fizan.raka@mhs.itenas.ac.id` | `main` | Setup Laravel, konfigurasi `.env`/`.gitignore`, Role Auth, Middleware, Blade Layouts, CSS/JS Editorial, Landing Page, serta merge PR/branch |
+| **2** | **Rapi** | `rafiseptiansyah` | `rafi.septiansyah@mhs.itenas.ac.id` | `feat/katalog-galeri` | Migrasi & Model `categories`, `packages`, `galleries`, Admin CRUD + upload gambar, katalog publik, filter real-time & Lightbox galeri |
+| **3** | **Idham** | `dum issance` | `idham.putra@mhs.itenas.ac.id` | `feat/booking-reservasi` | Migrasi & Model `bookings`, validasi anti-bentrok jadwal, generator kode `FS-YYYYMMDD-XXXX`, kalkulasi harga server, riwayat customer & cetak struk |
+| **4** | **Ilham** | `[masihtidakdiketahui]` | `ilham.bambang@mhs.itenas.ac.id` | `feat/admin-dashboard-review` | Migrasi & Model `reviews`, ulasan bintang customer, Dashboard KPI & Chart.js, moderasi booking & ulasan admin, `DatabaseSeeder` (GD offline), dan `README.md` |
+
+---
+
+## Catatan Keamanan
+
+- Folder `.agent/`, file `.env`, `vendor/`, dan `node_modules/` dikecualikan melalui `.gitignore`.
+- Semua form menggunakan token `@csrf`, output teks ter-escape via `{{ }}` (anti-XSS), validasi ketat di server-side, dan upload gambar dibatasi MIME `jpg,jpeg,png,webp` maks. 2 MB.
+- Seluruh aksi melihat, membatalkan, dan mengulas booking memeriksa kepemilikan (`user_id === Auth::id()`) untuk mencegah celah IDOR.

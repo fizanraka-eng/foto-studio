@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Gallery;
 use App\Models\Package;
-use Illuminate\Support\Facades\Schema;
+use App\Models\Review;
 use Illuminate\View\View;
 
 class HomeController extends Controller
@@ -25,18 +25,13 @@ class HomeController extends Controller
             ->take(6)
             ->get();
 
-        $reviews = collect();
-        $averageRating = null;
-        $reviewCount = 0;
+        $reviews = Review::with(['user', 'booking.package'])
+            ->latest()
+            ->take(3)
+            ->get();
 
-        if (Schema::hasTable('reviews') && class_exists(\App\Models\Review::class)) {
-            $reviews = \App\Models\Review::with(['user', 'booking.package'])
-                ->latest()
-                ->take(3)
-                ->get();
-            $reviewCount = \App\Models\Review::count();
-            $averageRating = $reviewCount > 0 ? round((float) \App\Models\Review::avg('rating'), 1) : null;
-        }
+        $reviewCount = Review::count();
+        $averageRating = $reviewCount > 0 ? round((float) Review::avg('rating'), 1) : null;
 
         return view('home', compact(
             'popularPackages',
