@@ -87,15 +87,16 @@ class DatabaseSeeder extends Seeder
             );
         }
 
-        // 3. 6 Paket Foto dengan gambar JPEG GD berkualitas editorial
+        // 3. 6 Paket Foto dipetakan ke foto studio asli (dengan fallback GD aman)
         $packagesData = [
             [
                 'category' => 'prewedding',
                 'name' => 'Prewedding Classic Studio',
-                'description' => "Sesi pemotretan intim untuk pasangan dengan 2 tema backdrop linen hangat dan tata cahaya sinematik. Sudah termasuk arahan pose profesional, ruang ganti privat, 25 foto hasil color grading editorial, dan 1 buah cetak kanvas ukuran 40x60 cm.",
+                'description' => "Sesi pemotretan intim untuk pasangan dengan 2 tema backdrop hangat dan tata cahaya sinematik. Sudah termasuk arahan pose profesional, ruang ganti privat, 25 foto hasil color grading editorial, dan cetak bingkai galeri minimalis siap pajang.",
                 'price' => 1450000,
                 'duration_minutes' => 120,
                 'included_photos' => 25,
+                'source_asset' => 'prewed-1.jpg',
                 'image_file' => 'packages/prewedding-classic.jpg',
                 'palette' => [[42, 36, 31], [110, 92, 74], [202, 169, 114]],
                 'tag' => 'PREWEDDING',
@@ -103,10 +104,11 @@ class DatabaseSeeder extends Seeder
             [
                 'category' => 'prewedding',
                 'name' => 'Prewedding Royal Editorial',
-                'description' => "Pengalaman prewedding eksklusif half-day dengan 3 set dekorasi artistik (architectural arch, tirai sheer daylight, dan dramatic monochrome). Termasuk makeup touch-up, 40 foto retouching fine art, album linen hardcover, serta seluruh file mentah pilihan.",
+                'description' => "Pengalaman prewedding eksklusif half-day bernuansa outdoor alami maupun indoor editorial. Termasuk konsultasi busana, makeup touch-up, 40 foto retouching fine art, album linen hardcover, serta seluruh file pilihan resolusi tinggi.",
                 'price' => 2450000,
                 'duration_minutes' => 180,
                 'included_photos' => 40,
+                'source_asset' => 'prewed-2.jpg',
                 'image_file' => 'packages/prewedding-royal.jpg',
                 'palette' => [[58, 46, 37], [142, 114, 86], [218, 189, 138]],
                 'tag' => 'PREWEDDING',
@@ -114,10 +116,11 @@ class DatabaseSeeder extends Seeder
             [
                 'category' => 'wisuda',
                 'name' => 'Wisuda Personal Signature',
-                'description' => "Abadikan pencapaian akademik Anda dengan potret studio tajam dan bersih. Cocok untuk individu maupun bersama maksimal 2 anggota keluarga. Termasuk 2 pilihan warna background polos, toga styling check, dan 12 foto hasil editing halus.",
+                'description' => "Abadikan pencapaian akademik Anda dengan potret kelulusan tajam, hangat, dan penuh ekspresi. Cocok untuk individu maupun bersama keluarga inti di studio atau area taman kampus, termasuk 12 foto hasil editing halus.",
                 'price' => 350000,
                 'duration_minutes' => 45,
                 'included_photos' => 12,
+                'source_asset' => 'wisuda-1.jpg',
                 'image_file' => 'packages/wisuda-personal.jpg',
                 'palette' => [[34, 42, 52], [78, 92, 108], [198, 168, 118]],
                 'tag' => 'WISUDA',
@@ -125,10 +128,11 @@ class DatabaseSeeder extends Seeder
             [
                 'category' => 'wisuda',
                 'name' => 'Wisuda Keluarga & Sahabat',
-                'description' => "Sesi perayaan kelulusan hangat untuk maksimal 6 orang (keluarga inti atau grup sahabat). Dilengkapi properti kursi klasik & buket kering, 2 pergantian komposisi grup/personal, serta 20 foto resolusi tinggi siap cetak.",
+                'description' => "Sesi perayaan kelulusan hangat untuk maksimal 6 orang (keluarga besar atau grup sahabat). Dilengkapi arahan komposisi grup maupun personal, nuansa klasik elegan, serta 20 foto resolusi tinggi siap cetak.",
                 'price' => 650000,
                 'duration_minutes' => 60,
                 'included_photos' => 20,
+                'source_asset' => 'wisuda-2.jpg',
                 'image_file' => 'packages/wisuda-keluarga.jpg',
                 'palette' => [[54, 44, 40], [122, 100, 88], [208, 178, 128]],
                 'tag' => 'WISUDA',
@@ -136,10 +140,11 @@ class DatabaseSeeder extends Seeder
             [
                 'category' => 'keluarga',
                 'name' => 'Keluarga Hangat Intimate',
-                'description' => "Sesi santai hingga 8 anggota keluarga di ruang utama Lumière yang ramah anak dan lansia. Fokus pada ekspresi natural dan kehangatan interaksi keluarga. Sudah termasuk 25 foto hasil editing warna hangat dan 2 cetak bingkai ukuran 10R.",
+                'description' => "Sesi santai hingga 8 anggota keluarga di ruang utama Lumière yang ramah anak dan lansia. Fokus pada ekspresi natural dan kehangatan lintas generasi, sudah termasuk 25 foto hasil editing warna hangat serta 2 cetak bingkai klasik.",
                 'price' => 850000,
                 'duration_minutes' => 90,
                 'included_photos' => 25,
+                'source_asset' => 'keluarga-1.jpg',
                 'image_file' => 'packages/keluarga-intimate.jpg',
                 'palette' => [[68, 60, 49], [148, 132, 110], [216, 192, 146]],
                 'tag' => 'KELUARGA',
@@ -147,10 +152,11 @@ class DatabaseSeeder extends Seeder
             [
                 'category' => 'produk-komersial',
                 'name' => 'Katalog Produk & Brand Lookbook',
-                'description' => "Layanan pemotretan komersial untuk hingga 15 SKU produk skincare, kuliner, aksesori, atau fashion. Menggunakan setup pencahayaan presisi, properti travertine/linen minimalis, dan 30 foto siap tayang di marketplace maupun media sosial.",
+                'description' => "Layanan pemotretan komersial untuk hingga 15 SKU produk skincare, parfum, aksesori, atau fashion. Menggunakan setup pencahayaan presisi, properti batu travertine/kayu alami, dan 30 foto siap tayang di marketplace maupun media sosial.",
                 'price' => 1150000,
                 'duration_minutes' => 120,
                 'included_photos' => 30,
+                'source_asset' => 'produk-1.jpg',
                 'image_file' => 'packages/produk-lookbook.jpg',
                 'palette' => [[38, 46, 42], [92, 110, 98], [204, 176, 124]],
                 'tag' => 'KOMERSIAL',
@@ -159,14 +165,13 @@ class DatabaseSeeder extends Seeder
 
         $packages = [];
         foreach ($packagesData as $pkg) {
-            $this->generateEditorialJpeg(
-                storage_path('app/public/' . $pkg['image_file']),
+            $this->copyAssetOrFallback(
+                $pkg['source_asset'],
+                $pkg['image_file'],
                 $pkg['tag'],
                 $pkg['name'],
                 'Rp ' . number_format($pkg['price'], 0, ',', '.') . '  •  ' . $pkg['duration_minutes'] . ' Menit',
-                $pkg['palette'],
-                1000,
-                750
+                $pkg['palette']
             );
 
             $slug = Str::slug($pkg['name']);
@@ -185,61 +190,69 @@ class DatabaseSeeder extends Seeder
             );
         }
 
-        // 4. 8 Item Galeri Portofolio tersebar di 4 kategori
+        // 4. 8 Item Galeri Portofolio dipetakan 1-ke-1 dengan 8 foto studio asli
         $galleriesData = [
             [
                 'category' => 'prewedding',
-                'title' => 'Senja di Balik Tirai Linen',
-                'caption' => 'Permainan siluet dan cahaya matahari sore alami di ruang atelier utama.',
+                'title' => 'Prewedding Minimalis Bingkai Galeri',
+                'caption' => 'Siluet hangat pasangan dalam cetak bingkai elegan di atas dinding taupe berpadu pampas kering.',
+                'source_asset' => 'prewed-1.jpg',
                 'image_file' => 'galleries/galeri-prewed-1.jpg',
                 'palette' => [[48, 38, 32], [134, 102, 74], [224, 190, 134]],
             ],
             [
                 'category' => 'prewedding',
-                'title' => 'Monokrom Klasik Intim',
-                'caption' => 'Komposisi editorial hitam hangat dengan fokus ekspresi tulus kedua mempelai.',
+                'title' => 'Prewedding Outdoor Nuansa Alam',
+                'caption' => 'Momen penuh tawa pasangan dalam balutan busana putih dan krem di bawah rindangnya pepohonan.',
+                'source_asset' => 'prewed-2.jpg',
                 'image_file' => 'galleries/galeri-prewed-2.jpg',
                 'palette' => [[28, 28, 27], [78, 76, 72], [198, 174, 132]],
             ],
             [
                 'category' => 'wisuda',
-                'title' => 'Potret Kelulusan Teknik',
-                'caption' => 'Pencahayaan softbox terarah yang mempertahankan ketajaman detail toga dan wajah.',
+                'title' => 'Selebrasi Wisuda Bersama Keluarga',
+                'caption' => 'Momen lempar toga penuh kebahagiaan dengan pencahayaan alami di area taman kampus.',
+                'source_asset' => 'wisuda-1.jpg',
                 'image_file' => 'galleries/galeri-wisuda-1.jpg',
                 'palette' => [[32, 40, 50], [82, 98, 118], [210, 182, 132]],
             ],
             [
                 'category' => 'wisuda',
-                'title' => 'Selebrasi Bersama Orang Tua',
-                'caption' => 'Momen bangga penuh kehangatan setelah upacara sidang kelulusan.',
+                'title' => 'Wisuda Grup & Keluarga Besar',
+                'caption' => 'Langkah penuh kebanggaan bersama keluarga besar berbusana batik di koridor arsitektur batu klasik.',
+                'source_asset' => 'wisuda-2.jpg',
                 'image_file' => 'galleries/galeri-wisuda-2.jpg',
                 'palette' => [[60, 48, 42], [128, 104, 88], [218, 188, 138]],
             ],
             [
                 'category' => 'keluarga',
-                'title' => 'Tiga Generasi Dalam Harmoni',
-                'caption' => 'Palet busana krem dan olive yang menyatu lembut dengan latar studio batu kapur.',
+                'title' => 'Potret Keluarga Inti Bingkai Emas',
+                'caption' => 'Kehangatan keluarga muda dalam tata lampu studio klasik dan cetak bingkai emas mewah.',
+                'source_asset' => 'keluarga-1.jpg',
                 'image_file' => 'galleries/galeri-keluarga-1.jpg',
                 'palette' => [[64, 58, 48], [142, 128, 108], [222, 200, 158]],
             ],
             [
                 'category' => 'keluarga',
-                'title' => 'Tawa Kecil Hari Minggu',
-                'caption' => 'Sesi candid santai tanpa paksaan pose untuk keluarga muda.',
+                'title' => 'Potret Keluarga Senior Berkelas',
+                'caption' => 'Komposisi potret abadi berlatar panel kayu hangat yang menghadirkan kesan tenang dan berwibawa.',
+                'source_asset' => 'keluarga-2.jpg',
                 'image_file' => 'galleries/galeri-keluarga-2.jpg',
                 'palette' => [[82, 66, 54], [156, 132, 110], [230, 204, 160]],
             ],
             [
                 'category' => 'produk-komersial',
-                'title' => 'Seri Botani Skincare',
-                'caption' => 'Komposisi still life menggunakan blok travertine alami dan bayangan dedaunan.',
+                'title' => 'Fotografi Produk Skincare & Serum',
+                'caption' => 'Penataan produk komersial di atas batu travertine berlatar amber hangat untuk tampilan katalog modern.',
+                'source_asset' => 'produk-1.jpg',
                 'image_file' => 'galleries/galeri-produk-1.jpg',
                 'palette' => [[36, 48, 42], [90, 114, 98], [214, 188, 136]],
             ],
             [
                 'category' => 'produk-komersial',
-                'title' => 'Atelier Keramik & Kopi',
-                'caption' => 'Eksplorasi tekstur keramik handmade dengan directional light kontras lembut.',
+                'title' => 'Fotografi Produk Parfum Editorial',
+                'caption' => 'Eksplorasi tekstur kayu alami dan botol kaca buram dengan pencahayaan studio lembut.',
+                'source_asset' => 'produk-2.jpg',
                 'image_file' => 'galleries/galeri-produk-2.jpg',
                 'palette' => [[58, 42, 34], [124, 88, 66], [216, 182, 126]],
             ],
@@ -247,14 +260,13 @@ class DatabaseSeeder extends Seeder
 
         foreach ($galleriesData as $item) {
             $catModel = $categories[$item['category']];
-            $this->generateEditorialJpeg(
-                storage_path('app/public/' . $item['image_file']),
+            $this->copyAssetOrFallback(
+                $item['source_asset'],
+                $item['image_file'],
                 strtoupper($catModel->name),
                 $item['title'],
                 'LUMIÈRE PORTOFOLIO ARCHIVE',
-                $item['palette'],
-                1000,
-                750
+                $item['palette']
             );
 
             Gallery::updateOrCreate(
@@ -432,7 +444,37 @@ class DatabaseSeeder extends Seeder
     }
 
     /**
-     * Buat file gambar JPEG editorial menggunakan PHP GD agar seluruh thumbnail tampil rapi secara offline.
+     * Salin foto studio asli dari database/seeders/assets/ ke storage publik,
+     * atau fallback ke generator JPEG GD bila file sumber tidak tersedia.
+     *
+     * @param array<int, array<int, int>> $palette [bgStartRGB, bgEndRGB, accentRGB]
+     */
+    private function copyAssetOrFallback(
+        string $sourceAsset,
+        string $destinationRelativePath,
+        string $eyebrow,
+        string $title,
+        string $subtitle,
+        array $palette
+    ): void {
+        $sourcePath = database_path('seeders/assets/' . $sourceAsset);
+        $destinationPath = storage_path('app/public/' . $destinationRelativePath);
+        $dir = dirname($destinationPath);
+
+        if (! is_dir($dir)) {
+            mkdir($dir, 0755, true);
+        }
+
+        if (is_file($sourcePath)) {
+            copy($sourcePath, $destinationPath);
+            return;
+        }
+
+        $this->generateEditorialJpeg($destinationPath, $eyebrow, $title, $subtitle, $palette, 1000, 750);
+    }
+
+    /**
+     * Buat file gambar JPEG editorial menggunakan PHP GD sebagai fallback bila aset asli belum tersedia.
      *
      * @param array<int, array<int, int>> $palette [bgStartRGB, bgEndRGB, accentRGB]
      */

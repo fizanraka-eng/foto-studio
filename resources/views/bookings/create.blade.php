@@ -148,7 +148,7 @@
 
                             <div id="summaryContent" class="d-none">
                                 <div class="rounded overflow-hidden border ratio ratio-4x3 mb-3 bg-white">
-                                    <img id="summaryImage" src="" alt="Preview paket" class="w-100 h-100 object-fit-cover">
+                                    <img id="summaryImage" src="" alt="Preview paket" class="w-100 h-100 img-portrait">
                                 </div>
                                 <div id="summaryCategory" class="small text-uppercase text-gold fw-semibold" style="letter-spacing: 0.12em;"></div>
                                 <h3 id="summaryName" class="h4 mb-3"></h3>

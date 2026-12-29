@@ -44,7 +44,7 @@
                     <tr>
                         <td>
                             <div class="d-flex align-items-center gap-3">
-                                <img src="{{ $package->image_url }}" alt="{{ $package->name }}" class="rounded border object-fit-cover" style="width: 64px; height: 48px;">
+                                <img src="{{ $package->image_url }}" alt="{{ $package->name }}" class="rounded border img-portrait" style="width: 64px; height: 48px;">
                                 <div>
                                     <div class="fw-semibold">{{ $package->name }}</div>
                                     <div class="small text-muted-warm">/{{ $package->slug }}</div>

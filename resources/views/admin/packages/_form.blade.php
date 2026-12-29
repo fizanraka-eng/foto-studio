@@ -122,7 +122,7 @@
                 id="packageImagePreview"
                 src="{{ $hasExisting ? $package->image_url : '' }}"
                 alt="Preview foto paket"
-                class="w-100 h-100 object-fit-cover {{ $hasExisting ? '' : 'd-none' }}"
+                class="w-100 h-100 img-portrait {{ $hasExisting ? '' : 'd-none' }}"
             >
             <div id="packageImagePlaceholder" class="d-flex flex-column align-items-center justify-content-center text-muted-warm small {{ $hasExisting ? 'd-none' : '' }}">
                 <i class="bi bi-image fs-2 mb-1"></i>

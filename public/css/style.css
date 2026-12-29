@@ -346,20 +346,27 @@ a {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center;
+    object-position: center 48%;
     transform: scale(1.01);
 }
 
 .hero-scrim {
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-        98deg,
-        rgba(250, 248, 244, 0.94) 0%,
-        rgba(250, 248, 244, 0.82) 44%,
-        rgba(250, 248, 244, 0.22) 78%,
-        rgba(30, 28, 25, 0.08) 100%
-    );
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(250, 248, 244, 0.72) 0%,
+            rgba(250, 248, 244, 0.08) 20%,
+            rgba(250, 248, 244, 0.0) 100%
+        ),
+        linear-gradient(
+            98deg,
+            rgba(250, 248, 244, 0.96) 0%,
+            rgba(250, 248, 244, 0.88) 46%,
+            rgba(250, 248, 244, 0.28) 76%,
+            rgba(30, 28, 25, 0.06) 100%
+        );
 }
 
 .hero-content {
@@ -448,7 +455,13 @@ a {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center 20%;
     transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.img-portrait {
+    object-fit: cover;
+    object-position: center 20% !important;
 }
 
 .studio-card:hover .package-thumb {
@@ -516,6 +529,7 @@ a {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center 20%;
     display: block;
 }
 
@@ -540,6 +554,7 @@ a {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center 20%;
     transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -614,6 +629,8 @@ a {
 }
 
 .lightbox-image {
+    width: auto;
+    height: auto;
     max-height: 76vh;
     max-width: 100%;
     border-radius: var(--radius-sm);
@@ -807,6 +824,7 @@ a {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center 20%;
 }
 
 .auth-visual-caption {
