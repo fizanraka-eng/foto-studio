@@ -9,7 +9,7 @@
     <div class="p-3 p-md-4 border-bottom d-flex flex-column flex-lg-row gap-3 justify-content-between align-items-lg-center">
         <form action="{{ route('admin.packages.index') }}" method="GET" class="d-flex flex-wrap gap-2 flex-grow-1">
             <input type="search" name="q" value="{{ $search }}" class="form-control form-control-sm" style="max-width: 260px;" placeholder="Cari nama paket...">
-            <select name="category_id" class="form-select form-select-sm" style="max-width: 200px;">
+            <select name="category_id" aria-label="Filter kategori" class="form-select form-select-sm" style="max-width: 200px;">
                 <option value="">Semua Kategori</option>
                 @foreach ($categories as $category)
                     <option value="{{ $category->id }}" {{ (string) $categoryId === (string) $category->id ? 'selected' : '' }}>

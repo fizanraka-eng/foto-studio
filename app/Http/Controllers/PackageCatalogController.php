@@ -27,9 +27,10 @@ class PackageCatalogController extends Controller
                 $query->whereHas('category', fn ($c) => $c->where('slug', $activeCategorySlug));
             })
             ->when($search !== '', function ($query) use ($search) {
-                $query->where(function ($sub) use ($search) {
-                    $sub->where('name', 'like', '%' . $search . '%')
-                        ->orWhere('description', 'like', '%' . $search . '%');
+                $pattern = '%' . str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $search) . '%';
+                $query->where(function ($sub) use ($pattern) {
+                    $sub->whereRaw("name LIKE ? ESCAPE '!'", [$pattern])
+                        ->orWhereRaw("description LIKE ? ESCAPE '!'", [$pattern]);
                 });
             })
             ->latest()

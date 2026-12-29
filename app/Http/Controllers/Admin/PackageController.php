@@ -26,8 +26,11 @@ class PackageController extends Controller
 
         $packages = Package::with('category')
             ->when($search !== '', function ($query) use ($search) {
-                $query->where('name', 'like', '%' . $search . '%')
-                    ->orWhere('description', 'like', '%' . $search . '%');
+                $pattern = '%' . str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $search) . '%';
+                $query->where(function ($sub) use ($pattern) {
+                    $sub->whereRaw("name LIKE ? ESCAPE '!'", [$pattern])
+                        ->orWhereRaw("description LIKE ? ESCAPE '!'", [$pattern]);
+                });
             })
             ->when($categoryId, fn ($query) => $query->where('category_id', $categoryId))
             ->latest()
@@ -146,12 +149,18 @@ class PackageController extends Controller
         $name = $package->name;
         $image = $package->image;
 
+        if ($package->bookings()->exists()) {
+            return redirect()
+                ->route('admin.packages.index')
+                ->with('error', 'Paket "' . $name . '" tidak dapat dihapus karena sudah memiliki riwayat booking.');
+        }
+
         try {
             $package->delete();
         } catch (QueryException) {
             return redirect()
                 ->route('admin.packages.index')
-                ->with('error', 'Paket "' . $name . '" tidak dapat dihapus karena sudah terhubung dengan data booking pelanggan. Nonaktifkan status paket sebagai alternatif.');
+                ->with('error', 'Paket "' . $name . '" tidak dapat dihapus karena sudah memiliki riwayat booking.');
         }
 
         if ($image && Storage::disk('public')->exists($image)) {

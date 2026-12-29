@@ -1111,16 +1111,27 @@ a {
     body {
         background: #fff !important;
     }
+    header,
     .navbar-studio,
     .footer-studio,
+    .alert,
     .no-print,
     .page-header-editorial {
         display: none !important;
+    }
+    .section-py-sm {
+        padding: 0 !important;
     }
     .receipt-card {
         border: 1px solid #ccc !important;
         box-shadow: none !important;
         padding: 1.5rem !important;
         max-width: 100% !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+    .badge-status {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
     }
 }

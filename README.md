@@ -177,7 +177,7 @@ Seluruh akun demo di bawah dibuat otomatis melalui `php artisan migrate:fresh --
 | :---: | :--- | :--- | :--- | :--- | :--- |
 | **1** | **Utama / Maintainer** | `fizanraka-eng` | `fizan.raka@mhs.itenas.ac.id` | `main` | Setup Laravel, konfigurasi `.env`/`.gitignore`, Role Auth, Middleware, Blade Layouts, CSS/JS Editorial, Landing Page, serta merge PR/branch |
 | **2** | **Rapi** | `rafiseptiansyah` | `rafi.septiansyah@mhs.itenas.ac.id` | `feat/katalog-galeri` | Migrasi & Model `categories`, `packages`, `galleries`, Admin CRUD + upload gambar, katalog publik, filter real-time & Lightbox galeri |
-| **3** | **Idham** | `idhamputra` | `idhamputraaa@gmail.com` | `feat/booking-reservasi` | Migrasi & Model `bookings`, validasi anti-bentrok jadwal, generator kode `FS-YYYYMMDD-XXXX`, kalkulasi harga server, riwayat customer & cetak struk |
+| **3** | **Idham** | `idhamputras` | `idhamputraaa@gmail.com` | `feat/booking-reservasi` | Migrasi & Model `bookings`, validasi anti-bentrok jadwal, generator kode `FS-YYYYMMDD-XXXX`, kalkulasi harga server, riwayat customer & cetak struk |
 | **4** | **Ilham** | `Ilham Bambang` | `ilham.bambang@mhs.itenas.ac.id` | `feat/admin-dashboard-review` | Migrasi & Model `reviews`, ulasan bintang customer, Dashboard KPI & Chart.js, moderasi booking & ulasan admin, `DatabaseSeeder` (GD offline), dan `README.md` |
 
 ---

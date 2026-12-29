@@ -4,8 +4,10 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Category;
+use Illuminate\Database\QueryException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 
@@ -20,9 +22,10 @@ class CategoryController extends Controller
 
         $categories = Category::withCount(['packages', 'galleries'])
             ->when($search !== '', function ($query) use ($search) {
-                $query->where(function ($sub) use ($search) {
-                    $sub->where('name', 'like', '%' . $search . '%')
-                        ->orWhere('description', 'like', '%' . $search . '%');
+                $pattern = '%' . str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $search) . '%';
+                $query->where(function ($sub) use ($pattern) {
+                    $sub->whereRaw("name LIKE ? ESCAPE '!'", [$pattern])
+                        ->orWhereRaw("description LIKE ? ESCAPE '!'", [$pattern]);
                 });
             })
             ->latest()
@@ -103,12 +106,33 @@ class CategoryController extends Controller
     }
 
     /**
-     * Hapus kategori dari database.
+     * Hapus kategori dari database (dicegah jika ada paket dengan riwayat booking).
      */
     public function destroy(Category $category): RedirectResponse
     {
         $name = $category->name;
-        $category->delete();
+
+        if ($category->packages()->whereHas('bookings')->exists()) {
+            return redirect()
+                ->route('admin.categories.index')
+                ->with('error', 'Kategori "' . $name . '" tidak dapat dihapus karena terdapat paket yang sudah memiliki riwayat booking.');
+        }
+
+        $packageImages = $category->packages()->whereNotNull('image')->pluck('image')->all();
+
+        try {
+            $category->delete();
+        } catch (QueryException) {
+            return redirect()
+                ->route('admin.categories.index')
+                ->with('error', 'Kategori "' . $name . '" tidak dapat dihapus karena masih terhubung dengan riwayat booking.');
+        }
+
+        foreach ($packageImages as $image) {
+            if (Storage::disk('public')->exists($image)) {
+                Storage::disk('public')->delete($image);
+            }
+        }
 
         return redirect()
             ->route('admin.categories.index')

@@ -7,7 +7,7 @@
 @section('content')
 <div class="studio-card-static p-3 p-md-4 mb-4 d-flex flex-column flex-md-row gap-3 justify-content-between align-items-md-center">
     <form action="{{ route('admin.galleries.index') }}" method="GET" class="d-flex gap-2">
-        <select name="category_id" class="form-select form-select-sm" style="min-width: 210px;">
+        <select name="category_id" aria-label="Filter kategori" class="form-select form-select-sm" style="min-width: 210px;">
             <option value="">Semua Kategori</option>
             @foreach ($categories as $category)
                 <option value="{{ $category->id }}" {{ (string) $categoryId === (string) $category->id ? 'selected' : '' }}>

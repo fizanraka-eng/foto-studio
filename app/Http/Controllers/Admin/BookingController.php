@@ -23,11 +23,12 @@ class BookingController extends Controller
         $bookings = Booking::with(['user', 'package.category', 'review'])
             ->when(in_array($status, $allowedStatuses, true), fn ($q) => $q->where('status', $status))
             ->when($search !== '', function ($query) use ($search) {
-                $query->where(function ($sub) use ($search) {
-                    $sub->where('booking_code', 'like', '%' . $search . '%')
-                        ->orWhereHas('user', fn ($u) => $u->where('name', 'like', '%' . $search . '%')
-                            ->orWhere('email', 'like', '%' . $search . '%'))
-                        ->orWhereHas('package', fn ($p) => $p->where('name', 'like', '%' . $search . '%'));
+                $pattern = '%' . str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $search) . '%';
+                $query->where(function ($sub) use ($pattern) {
+                    $sub->whereRaw("booking_code LIKE ? ESCAPE '!'", [$pattern])
+                        ->orWhereHas('user', fn ($u) => $u->whereRaw("name LIKE ? ESCAPE '!'", [$pattern])
+                            ->orWhereRaw("email LIKE ? ESCAPE '!'", [$pattern]))
+                        ->orWhereHas('package', fn ($p) => $p->whereRaw("name LIKE ? ESCAPE '!'", [$pattern]));
                 });
             })
             ->latest()
