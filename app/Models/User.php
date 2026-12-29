@@ -40,6 +40,14 @@ class User extends Authenticatable
     }
 
     /**
+     * Relasi: user memiliki banyak ulasan.
+     */
+    public function reviews(): HasMany
+    {
+        return $this->hasMany(Review::class);
+    }
+
+    /**
      * Cek apakah pengguna adalah admin studio.
      */
     public function isAdmin(): bool

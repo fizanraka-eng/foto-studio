@@ -2,24 +2,593 @@
 
 namespace Database\Seeders;
 
+use App\Models\Booking;
+use App\Models\Category;
+use App\Models\Gallery;
+use App\Models\Package;
+use App\Models\Review;
 use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Carbon\Carbon;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
     /**
-     * Seed the application's database.
+     * Seed data realistis Lumière Foto Studio beserta gambar JPEG editorial offline (PHP GD).
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        Storage::disk('public')->makeDirectory('packages');
+        Storage::disk('public')->makeDirectory('galleries');
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        // 1. Akun Demo (1 Admin + 2 Customer)
+        $admin = User::updateOrCreate(
+            ['email' => 'admin@fotostudio.test'],
+            [
+                'name' => 'Admin Lumière',
+                'phone' => '0812-2000-0001',
+                'password' => Hash::make('password'),
+                'role' => 'admin',
+                'email_verified_at' => now(),
+            ]
+        );
+
+        $customer1 = User::updateOrCreate(
+            ['email' => 'customer@fotostudio.test'],
+            [
+                'name' => 'Raka Pratama',
+                'phone' => '0812-3456-7890',
+                'password' => Hash::make('password'),
+                'role' => 'customer',
+                'email_verified_at' => now(),
+            ]
+        );
+
+        $customer2 = User::updateOrCreate(
+            ['email' => 'nadia@fotostudio.test'],
+            [
+                'name' => 'Nadia Larasati',
+                'phone' => '0813-9876-5432',
+                'password' => Hash::make('password'),
+                'role' => 'customer',
+                'email_verified_at' => now(),
+            ]
+        );
+
+        // 2. 4 Kategori Layanan
+        $categoriesData = [
+            [
+                'name' => 'Prewedding',
+                'description' => 'Konsep romantis editorial untuk pasangan di ruang studio berlangit-langit tinggi dengan tata cahaya hangat.',
+            ],
+            [
+                'name' => 'Wisuda',
+                'description' => 'Potret selebrasi kelulusan yang elegan, rapi, dan abadi bersama keluarga maupun sahabat terdekat.',
+            ],
+            [
+                'name' => 'Keluarga',
+                'description' => 'Mengabadikan kehangatan lintas generasi dalam suasana nyaman, akrab, dan natural.',
+            ],
+            [
+                'name' => 'Produk & Komersial',
+                'description' => 'Fotografi katalog brand, kuliner, skincare, dan fashion untuk memperkuat citra visual bisnis Anda.',
+            ],
+        ];
+
+        $categories = [];
+        foreach ($categoriesData as $cat) {
+            $slug = Str::slug($cat['name']);
+            $categories[$slug] = Category::updateOrCreate(
+                ['slug' => $slug],
+                [
+                    'name' => $cat['name'],
+                    'description' => $cat['description'],
+                ]
+            );
+        }
+
+        // 3. 6 Paket Foto dengan gambar JPEG GD berkualitas editorial
+        $packagesData = [
+            [
+                'category' => 'prewedding',
+                'name' => 'Prewedding Classic Studio',
+                'description' => "Sesi pemotretan intim untuk pasangan dengan 2 tema backdrop linen hangat dan tata cahaya sinematik. Sudah termasuk arahan pose profesional, ruang ganti privat, 25 foto hasil color grading editorial, dan 1 buah cetak kanvas ukuran 40x60 cm.",
+                'price' => 1450000,
+                'duration_minutes' => 120,
+                'included_photos' => 25,
+                'image_file' => 'packages/prewedding-classic.jpg',
+                'palette' => [[42, 36, 31], [110, 92, 74], [202, 169, 114]],
+                'tag' => 'PREWEDDING',
+            ],
+            [
+                'category' => 'prewedding',
+                'name' => 'Prewedding Royal Editorial',
+                'description' => "Pengalaman prewedding eksklusif half-day dengan 3 set dekorasi artistik (architectural arch, tirai sheer daylight, dan dramatic monochrome). Termasuk makeup touch-up, 40 foto retouching fine art, album linen hardcover, serta seluruh file mentah pilihan.",
+                'price' => 2450000,
+                'duration_minutes' => 180,
+                'included_photos' => 40,
+                'image_file' => 'packages/prewedding-royal.jpg',
+                'palette' => [[58, 46, 37], [142, 114, 86], [218, 189, 138]],
+                'tag' => 'PREWEDDING',
+            ],
+            [
+                'category' => 'wisuda',
+                'name' => 'Wisuda Personal Signature',
+                'description' => "Abadikan pencapaian akademik Anda dengan potret studio tajam dan bersih. Cocok untuk individu maupun bersama maksimal 2 anggota keluarga. Termasuk 2 pilihan warna background polos, toga styling check, dan 12 foto hasil editing halus.",
+                'price' => 350000,
+                'duration_minutes' => 45,
+                'included_photos' => 12,
+                'image_file' => 'packages/wisuda-personal.jpg',
+                'palette' => [[34, 42, 52], [78, 92, 108], [198, 168, 118]],
+                'tag' => 'WISUDA',
+            ],
+            [
+                'category' => 'wisuda',
+                'name' => 'Wisuda Keluarga & Sahabat',
+                'description' => "Sesi perayaan kelulusan hangat untuk maksimal 6 orang (keluarga inti atau grup sahabat). Dilengkapi properti kursi klasik & buket kering, 2 pergantian komposisi grup/personal, serta 20 foto resolusi tinggi siap cetak.",
+                'price' => 650000,
+                'duration_minutes' => 60,
+                'included_photos' => 20,
+                'image_file' => 'packages/wisuda-keluarga.jpg',
+                'palette' => [[54, 44, 40], [122, 100, 88], [208, 178, 128]],
+                'tag' => 'WISUDA',
+            ],
+            [
+                'category' => 'keluarga',
+                'name' => 'Keluarga Hangat Intimate',
+                'description' => "Sesi santai hingga 8 anggota keluarga di ruang utama Lumière yang ramah anak dan lansia. Fokus pada ekspresi natural dan kehangatan interaksi keluarga. Sudah termasuk 25 foto hasil editing warna hangat dan 2 cetak bingkai ukuran 10R.",
+                'price' => 850000,
+                'duration_minutes' => 90,
+                'included_photos' => 25,
+                'image_file' => 'packages/keluarga-intimate.jpg',
+                'palette' => [[68, 60, 49], [148, 132, 110], [216, 192, 146]],
+                'tag' => 'KELUARGA',
+            ],
+            [
+                'category' => 'produk-komersial',
+                'name' => 'Katalog Produk & Brand Lookbook',
+                'description' => "Layanan pemotretan komersial untuk hingga 15 SKU produk skincare, kuliner, aksesori, atau fashion. Menggunakan setup pencahayaan presisi, properti travertine/linen minimalis, dan 30 foto siap tayang di marketplace maupun media sosial.",
+                'price' => 1150000,
+                'duration_minutes' => 120,
+                'included_photos' => 30,
+                'image_file' => 'packages/produk-lookbook.jpg',
+                'palette' => [[38, 46, 42], [92, 110, 98], [204, 176, 124]],
+                'tag' => 'KOMERSIAL',
+            ],
+        ];
+
+        $packages = [];
+        foreach ($packagesData as $pkg) {
+            $this->generateEditorialJpeg(
+                storage_path('app/public/' . $pkg['image_file']),
+                $pkg['tag'],
+                $pkg['name'],
+                'Rp ' . number_format($pkg['price'], 0, ',', '.') . '  •  ' . $pkg['duration_minutes'] . ' Menit',
+                $pkg['palette'],
+                1000,
+                750
+            );
+
+            $slug = Str::slug($pkg['name']);
+            $packages[$slug] = Package::updateOrCreate(
+                ['slug' => $slug],
+                [
+                    'category_id' => $categories[$pkg['category']]->id,
+                    'name' => $pkg['name'],
+                    'description' => $pkg['description'],
+                    'price' => $pkg['price'],
+                    'duration_minutes' => $pkg['duration_minutes'],
+                    'included_photos' => $pkg['included_photos'],
+                    'image' => $pkg['image_file'],
+                    'is_active' => true,
+                ]
+            );
+        }
+
+        // 4. 8 Item Galeri Portofolio tersebar di 4 kategori
+        $galleriesData = [
+            [
+                'category' => 'prewedding',
+                'title' => 'Senja di Balik Tirai Linen',
+                'caption' => 'Permainan siluet dan cahaya matahari sore alami di ruang atelier utama.',
+                'image_file' => 'galleries/galeri-prewed-1.jpg',
+                'palette' => [[48, 38, 32], [134, 102, 74], [224, 190, 134]],
+            ],
+            [
+                'category' => 'prewedding',
+                'title' => 'Monokrom Klasik Intim',
+                'caption' => 'Komposisi editorial hitam hangat dengan fokus ekspresi tulus kedua mempelai.',
+                'image_file' => 'galleries/galeri-prewed-2.jpg',
+                'palette' => [[28, 28, 27], [78, 76, 72], [198, 174, 132]],
+            ],
+            [
+                'category' => 'wisuda',
+                'title' => 'Potret Kelulusan Teknik',
+                'caption' => 'Pencahayaan softbox terarah yang mempertahankan ketajaman detail toga dan wajah.',
+                'image_file' => 'galleries/galeri-wisuda-1.jpg',
+                'palette' => [[32, 40, 50], [82, 98, 118], [210, 182, 132]],
+            ],
+            [
+                'category' => 'wisuda',
+                'title' => 'Selebrasi Bersama Orang Tua',
+                'caption' => 'Momen bangga penuh kehangatan setelah upacara sidang kelulusan.',
+                'image_file' => 'galleries/galeri-wisuda-2.jpg',
+                'palette' => [[60, 48, 42], [128, 104, 88], [218, 188, 138]],
+            ],
+            [
+                'category' => 'keluarga',
+                'title' => 'Tiga Generasi Dalam Harmoni',
+                'caption' => 'Palet busana krem dan olive yang menyatu lembut dengan latar studio batu kapur.',
+                'image_file' => 'galleries/galeri-keluarga-1.jpg',
+                'palette' => [[64, 58, 48], [142, 128, 108], [222, 200, 158]],
+            ],
+            [
+                'category' => 'keluarga',
+                'title' => 'Tawa Kecil Hari Minggu',
+                'caption' => 'Sesi candid santai tanpa paksaan pose untuk keluarga muda.',
+                'image_file' => 'galleries/galeri-keluarga-2.jpg',
+                'palette' => [[82, 66, 54], [156, 132, 110], [230, 204, 160]],
+            ],
+            [
+                'category' => 'produk-komersial',
+                'title' => 'Seri Botani Skincare',
+                'caption' => 'Komposisi still life menggunakan blok travertine alami dan bayangan dedaunan.',
+                'image_file' => 'galleries/galeri-produk-1.jpg',
+                'palette' => [[36, 48, 42], [90, 114, 98], [214, 188, 136]],
+            ],
+            [
+                'category' => 'produk-komersial',
+                'title' => 'Atelier Keramik & Kopi',
+                'caption' => 'Eksplorasi tekstur keramik handmade dengan directional light kontras lembut.',
+                'image_file' => 'galleries/galeri-produk-2.jpg',
+                'palette' => [[58, 42, 34], [124, 88, 66], [216, 182, 126]],
+            ],
+        ];
+
+        foreach ($galleriesData as $item) {
+            $catModel = $categories[$item['category']];
+            $this->generateEditorialJpeg(
+                storage_path('app/public/' . $item['image_file']),
+                strtoupper($catModel->name),
+                $item['title'],
+                'LUMIÈRE PORTOFOLIO ARCHIVE',
+                $item['palette'],
+                1000,
+                750
+            );
+
+            Gallery::updateOrCreate(
+                ['image' => $item['image_file']],
+                [
+                    'category_id' => $catModel->id,
+                    'title' => $item['title'],
+                    'caption' => $item['caption'],
+                ]
+            );
+        }
+
+        // 5. 10 Data Booking tersebar 6 bulan terakhir (4 completed, 3 confirmed, 2 pending, 1 cancelled)
+        $now = Carbon::now('Asia/Jakarta');
+        $bookingsSeed = [
+            [
+                'code' => 'FS-20260718-A101',
+                'user' => $customer1,
+                'package' => $packages['wisuda-personal-signature'],
+                'date' => $now->copy()->subMonths(5)->day(18)->toDateString(),
+                'time' => '09:00:00',
+                'status' => 'completed',
+                'notes' => 'Menggunakan toga warna navy, request latar abu-abu muda.',
+            ],
+            [
+                'code' => 'FS-20260812-B202',
+                'user' => $customer2,
+                'package' => $packages['prewedding-classic-studio'],
+                'date' => $now->copy()->subMonths(4)->day(12)->toDateString(),
+                'time' => '13:00:00',
+                'status' => 'completed',
+                'notes' => 'Dua pasang busana formal dan kasual linen.',
+            ],
+            [
+                'code' => 'FS-20260921-C303',
+                'user' => $customer1,
+                'package' => $packages['keluarga-hangat-intimate'],
+                'date' => $now->copy()->subMonths(3)->day(21)->toDateString(),
+                'time' => '11:00:00',
+                'status' => 'completed',
+                'notes' => 'Total 6 orang termasuk kakek dan nenek.',
+            ],
+            [
+                'code' => 'FS-20261015-D404',
+                'user' => $customer2,
+                'package' => $packages['katalog-produk-brand-lookbook'],
+                'date' => $now->copy()->subMonths(2)->day(15)->toDateString(),
+                'time' => '15:00:00',
+                'status' => 'completed',
+                'notes' => 'Membawa 12 SKU produk parfum & lilin aromaterapi.',
+            ],
+            [
+                'code' => 'FS-20261110-E505',
+                'user' => $customer2,
+                'package' => $packages['prewedding-royal-editorial'],
+                'date' => $now->copy()->subMonths(1)->day(10)->toDateString(),
+                'time' => '13:00:00',
+                'status' => 'confirmed',
+                'notes' => 'Mohon siapkan properti kursi kayu dan bunga kering.',
+            ],
+            [
+                'code' => 'FS-20261124-F606',
+                'user' => $customer1,
+                'package' => $packages['wisuda-keluarga-sahabat'],
+                'date' => $now->copy()->subMonths(1)->day(24)->toDateString(),
+                'time' => '17:00:00',
+                'status' => 'cancelled',
+                'notes' => 'Dibatalkan karena jadwal wisuda kampus diundur.',
+            ],
+            [
+                'code' => 'FS-20261206-G707',
+                'user' => $customer1,
+                'package' => $packages['keluarga-hangat-intimate'],
+                'date' => $now->copy()->startOfMonth()->addDays(5)->toDateString(),
+                'time' => '09:00:00',
+                'status' => 'confirmed',
+                'notes' => 'Tema warna earth tone cokelat muda dan ivory.',
+            ],
+            [
+                'code' => 'FS-20261218-H808',
+                'user' => $customer2,
+                'package' => $packages['katalog-produk-brand-lookbook'],
+                'date' => $now->copy()->startOfMonth()->addDays(17)->toDateString(),
+                'time' => '11:00:00',
+                'status' => 'confirmed',
+                'notes' => 'Foto katalog koleksi akhir tahun untuk media sosial.',
+            ],
+            [
+                'code' => 'FS-20270104-J909',
+                'user' => $customer1,
+                'package' => $packages['wisuda-personal-signature'],
+                'date' => $now->copy()->addDays(5)->toDateString(),
+                'time' => '13:00:00',
+                'status' => 'pending',
+                'notes' => 'Sesi sore menjelang acara keluarga.',
+            ],
+            [
+                'code' => 'FS-20270109-K010',
+                'user' => $customer2,
+                'package' => $packages['prewedding-classic-studio'],
+                'date' => $now->copy()->addDays(8)->toDateString(),
+                'time' => '15:00:00',
+                'status' => 'pending',
+                'notes' => 'Menunggu konfirmasi ketersediaan ruang rias tambahan.',
+            ],
+        ];
+
+        $seededBookings = [];
+        foreach ($bookingsSeed as $row) {
+            $createdAt = Carbon::parse($row['date'], 'Asia/Jakarta')->subDays(7);
+            $seededBookings[$row['code']] = Booking::updateOrCreate(
+                ['booking_code' => $row['code']],
+                [
+                    'user_id' => $row['user']->id,
+                    'package_id' => $row['package']->id,
+                    'booking_date' => $row['date'],
+                    'booking_time' => $row['time'],
+                    'notes' => $row['notes'],
+                    'total_price' => $row['package']->price,
+                    'status' => $row['status'],
+                    'created_at' => $createdAt,
+                    'updated_at' => $createdAt,
+                ]
+            );
+        }
+
+        // 6. 4 Data Ulasan untuk 4 booking berstatus completed
+        $reviewsSeed = [
+            [
+                'code' => 'FS-20260718-A101',
+                'rating' => 5,
+                'comment' => 'Hasil foto wisuda terlihat sangat elegan dan tidak kaku. Arahan pose fotografer membuat saya jauh lebih percaya diri di depan kamera.',
+            ],
+            [
+                'code' => 'FS-20260812-B202',
+                'rating' => 5,
+                'comment' => 'Pencahayaan alami di balik tirai linennya benar-benar magis! Warna foto hangat, natural, dan album cetaknya terasa sangat eksklusif.',
+            ],
+            [
+                'code' => 'FS-20260921-C303',
+                'rating' => 4,
+                'comment' => 'Ruang studionya luas dan nyaman sekali untuk orang tua kami. Proses booking online rapi dan jadwal tepat waktu tanpa menunggu lama.',
+            ],
+            [
+                'code' => 'FS-20261015-D404',
+                'rating' => 5,
+                'comment' => 'Sangat puas dengan hasil katalog produk kami. Properti travertine dan tata bayangan membuat brand terlihat lebih premium.',
+            ],
+        ];
+
+        foreach ($reviewsSeed as $rev) {
+            $booking = $seededBookings[$rev['code']] ?? null;
+            if (! $booking) {
+                continue;
+            }
+            Review::updateOrCreate(
+                ['booking_id' => $booking->id],
+                [
+                    'user_id' => $booking->user_id,
+                    'rating' => $rev['rating'],
+                    'comment' => $rev['comment'],
+                ]
+            );
+        }
+    }
+
+    /**
+     * Buat file gambar JPEG editorial menggunakan PHP GD agar seluruh thumbnail tampil rapi secara offline.
+     *
+     * @param array<int, array<int, int>> $palette [bgStartRGB, bgEndRGB, accentRGB]
+     */
+    private function generateEditorialJpeg(
+        string $absolutePath,
+        string $eyebrow,
+        string $title,
+        string $subtitle,
+        array $palette,
+        int $width = 1000,
+        int $height = 750
+    ): void {
+        if (! function_exists('imagecreatetruecolor')) {
+            return;
+        }
+
+        $img = imagecreatetruecolor($width, $height);
+        imageantialias($img, true);
+
+        [$r1, $g1, $b1] = $palette[0];
+        [$r2, $g2, $b2] = $palette[1];
+        [$ar, $ag, $ab] = $palette[2];
+
+        // Gradien diagonal lembut menyerupai backdrop studio fotografi
+        for ($y = 0; $y < $height; $y++) {
+            $ratioY = $y / max(1, $height - 1);
+            $r = (int) round($r1 + ($r2 - $r1) * $ratioY * 0.85);
+            $g = (int) round($g1 + ($g2 - $g1) * $ratioY * 0.85);
+            $b = (int) round($b1 + ($b2 - $b1) * $ratioY * 0.85);
+            $lineColor = imagecolorallocate($img, $r, $g, $b);
+            imageline($img, 0, $y, $width, $y, $lineColor);
+        }
+
+        // Efek spotlight studio hangat halus (radial rings transparan)
+        imagealphablending($img, true);
+        $spotX = (int) ($width * 0.5);
+        $spotY = (int) ($height * 0.42);
+        for ($step = 26; $step >= 1; $step--) {
+            $alpha = 119 + (int) (($step / 26) * 7);
+            $alpha = min(126, max(108, $alpha));
+            $glow = imagecolorallocatealpha($img, min(255, $ar + 30), min(255, $ag + 25), min(255, $ab + 20), $alpha);
+            $size = $step * 42;
+            imagefilledellipse($img, $spotX, $spotY, $size, (int) ($size * 0.82), $glow);
+        }
+
+        // Lapisan dekorasi lingkaran halus gaya lensa/aperture
+        $ringColor = imagecolorallocatealpha($img, $ar, $ag, $ab, 96);
+        imageellipse($img, (int) ($width * 0.5), (int) ($height * 0.42), 420, 420, $ringColor);
+        $ringSoft = imagecolorallocatealpha($img, 248, 244, 236, 110);
+        imageellipse($img, (int) ($width * 0.5), (int) ($height * 0.42), 540, 540, $ringSoft);
+
+        // Bingkai ganda hairline emas & ivory khas cetak fine-art
+        $goldLine = imagecolorallocatealpha($img, $ar, $ag, $ab, 42);
+        $ivorySoft = imagecolorallocatealpha($img, 250, 246, 238, 86);
+        imagerectangle($img, 36, 36, $width - 37, $height - 37, $goldLine);
+        imagerectangle($img, 48, 48, $width - 49, $height - 49, $ivorySoft);
+
+        // Tanda crop / viewfinder corner marks
+        $mark = imagecolorallocatealpha($img, $ar, $ag, $ab, 15);
+        $m = 72;
+        $len = 22;
+        // Kiri atas
+        imageline($img, $m, $m, $m + $len, $m, $mark);
+        imageline($img, $m, $m, $m, $m + $len, $mark);
+        // Kanan atas
+        imageline($img, $width - $m, $m, $width - $m - $len, $m, $mark);
+        imageline($img, $width - $m, $m, $width - $m, $m + $len, $mark);
+        // Kiri bawah
+        imageline($img, $m, $height - $m, $m + $len, $height - $m, $mark);
+        imageline($img, $m, $height - $m, $m, $height - $m - $len, $mark);
+        // Kanan bawah
+        imageline($img, $width - $m, $height - $m, $width - $m - $len, $height - $m, $mark);
+        imageline($img, $width - $m, $height - $m, $width - $m, $height - $m - $len, $mark);
+
+        // Tipografi editorial (TTF jika tersedia di Linux/Windows Laragon, fallback imagestring)
+        $serifFont = $this->findFont([
+            '/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf',
+            '/usr/share/fonts/truetype/freefont/FreeSerif.ttf',
+            'C:\\Windows\\Fonts\\georgia.ttf',
+            'C:\\Windows\\Fonts\\times.ttf',
         ]);
+        $sansFont = $this->findFont([
+            '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',
+            '/usr/share/fonts/truetype/freefont/FreeSans.ttf',
+            'C:\\Windows\\Fonts\\arial.ttf',
+            'C:\\Windows\\Fonts\\segoeui.ttf',
+        ]);
+
+        $ivory = imagecolorallocate($img, 248, 244, 238);
+        $mutedIvory = imagecolorallocate($img, 222, 214, 200);
+        $goldText = imagecolorallocate($img, min(255, $ar + 16), min(255, $ag + 14), min(255, $ab + 10));
+
+        if ($serifFont && $sansFont && function_exists('imagettftext')) {
+            // Logo kecil di atas
+            $this->drawCenteredTtf($img, 12, $sansFont, 'LUMIÈRE FOTO STUDIO', (int) ($height * 0.24), $mutedIvory);
+
+            // Garis aksen horizontal kecil
+            imageline($img, (int) ($width * 0.44), (int) ($height * 0.28), (int) ($width * 0.56), (int) ($height * 0.28), $goldText);
+
+            // Eyebrow kategori
+            $this->drawCenteredTtf($img, 13, $sansFont, $eyebrow, (int) ($height * 0.37), $goldText);
+
+            // Judul (bungkus baris otomatis jika panjang)
+            $lines = $this->wrapWords($title, 22);
+            $startY = (int) ($height * 0.49) - (count($lines) > 1 ? 24 : 0);
+            foreach ($lines as $idx => $line) {
+                $this->drawCenteredTtf($img, 36, $serifFont, $line, $startY + ($idx * 56), $ivory);
+            }
+
+            // Subtitle bawah
+            $this->drawCenteredTtf($img, 13, $sansFont, $subtitle, (int) ($height * 0.72), $mutedIvory);
+        } else {
+            imagestring($img, 3, (int) ($width / 2 - strlen($eyebrow) * 3.5), (int) ($height * 0.38), $eyebrow, $goldText);
+            imagestring($img, 5, (int) ($width / 2 - strlen($title) * 4.5), (int) ($height * 0.48), $title, $ivory);
+            imagestring($img, 3, (int) ($width / 2 - strlen($subtitle) * 3.5), (int) ($height * 0.60), $subtitle, $mutedIvory);
+        }
+
+        // Pastikan folder tujuan ada dan simpan sebagai JPEG berkualitas baik
+        $dir = dirname($absolutePath);
+        if (! is_dir($dir)) {
+            mkdir($dir, 0755, true);
+        }
+        imagejpeg($img, $absolutePath, 90);
+        imagedestroy($img);
+    }
+
+    /**
+     * Cari file font TTF pertama yang tersedia di sistem (Windows/Linux).
+     *
+     * @param array<int, string> $candidates
+     */
+    private function findFont(array $candidates): ?string
+    {
+        foreach ($candidates as $path) {
+            if (is_file($path)) {
+                return $path;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Gambar teks TTF rata tengah secara horizontal.
+     */
+    private function drawCenteredTtf(\GdImage $img, float $size, string $font, string $text, int $y, int $color): void
+    {
+        $bbox = imagettfbbox($size, 0, $font, $text);
+        if ($bbox === false) {
+            return;
+        }
+        $textWidth = abs($bbox[4] - $bbox[0]);
+        $x = (int) round((imagesx($img) - $textWidth) / 2);
+        imagettftext($img, $size, 0, $x, $y, $color, $font, $text);
+    }
+
+    /**
+     * Pecah judul panjang menjadi beberapa baris rapi.
+     *
+     * @return array<int, string>
+     */
+    private function wrapWords(string $text, int $maxChars): array
+    {
+        $wrapped = wordwrap($text, $maxChars, "\n", true);
+        return explode("\n", $wrapped);
     }
 }
